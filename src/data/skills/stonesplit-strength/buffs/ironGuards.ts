@@ -1,5 +1,6 @@
 import { defineClassBuff } from "../../../../definitions/skills/buffDef"
 import { BUFF, PARAM } from "../../buffs/ids"
+import { CAST } from "../../ids"
 import { stat } from "../../../../engine/effects/effect"
 
 const PENETRATION_STEP_ATTACK = 62.5
@@ -18,7 +19,11 @@ export const ironGuards = defineClassBuff({
   affectsAll: true,
   readsLiveMaxPhysAttack: true,
   duration: (ctx) => (hasSteadfastDevotion(ctx.build.paramTier) ? 40 : 30),
-  cooldown: (ctx) => (hasSteadfastDevotion(ctx.build.paramTier) ? 1 : 20),
+  cooldown: (ctx) => {
+    if (hasSteadfastDevotion(ctx.build.paramTier)) return 1
+    if (ctx.event.kind === "cast" && ctx.event.castTag === CAST.phalanxQSoul) return 0
+    return 20
+  },
   summary:
     "allDamageBoost +8% on every hit; physPen/stonesplitPen +1 per full 62.5 Max Physical Attack (cap 12) on direct hits only",
   effects: (ctx) => {

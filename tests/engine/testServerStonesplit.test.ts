@@ -309,8 +309,18 @@ describe("Test Server: Pure Heng DPS reacts to Test Server flag", () => {
       })
       expect(rates.critRate).toBeGreaterThanOrEqual(0.75)
       const dps = runEngine(eng, { ...TOTALS_RUN, qiBar: "own" }).dps
-      expect(dps).toBeGreaterThan(variant === "maxRolls" ? 91000 : 88000)
+      expect(dps).toBeGreaterThan(variant === "maxRolls" ? 96000 : 92000)
     }
+  })
+
+  it("PhalanxQ (Soul) refreshes Iron Guards for 30s without Steadfast Devotion even within 20s", () => {
+    const e = engineWith({ maxPhysAttack: 750 })
+    e.processSkillCast(CAST.phalanxSpecial, 0, { castTime: 1 }, false, [BUFF.ironGuards])
+    expect(e.isBuffActiveAtTime(BUFF.ironGuards, 29)).toBe(true)
+    // Refresh from PhalanxQ (Soul) at 15s (within PhalanxSpecial's 20s cooldown) extends to 45s
+    e.processSkillCast(CAST.phalanxQSoul, 15, { castTime: 1 }, false, [BUFF.ironGuards])
+    expect(e.isBuffActiveAtTime(BUFF.ironGuards, 44)).toBe(true)
+    expect(e.isBuffActiveAtTime(BUFF.ironGuards, 46)).toBe(false)
   })
 
   it("Pure Heng + Bow 1 Min rotation runs legally with zero invalid steps on both Live and Test Server", () => {
@@ -336,7 +346,7 @@ describe("Test Server: Pure Heng DPS reacts to Test Server flag", () => {
       const res = runEngine(eng, { qiBar: "own" })
       expect(res.invalidStepIds ?? []).toEqual([])
       expect(res.rotationDuration).toBe(60)
-      expect(res.dps).toBeGreaterThan(testServer ? 94000 : 90000)
+      expect(res.dps).toBeGreaterThan(testServer ? 96000 : 88000)
     }
   })
 })

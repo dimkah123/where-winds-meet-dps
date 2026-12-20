@@ -366,10 +366,14 @@ export class BuffEngine {
     return module.duration(this.buildContext(time, event, 0, module))
   }
 
-  private resolveCooldown(module: BuffModule, time: number): number {
+  private resolveCooldown(
+    module: BuffModule,
+    time: number,
+    event: EffectEvent = { kind: "display" },
+  ): number {
     if (module.cooldown === undefined) return 0
     if (typeof module.cooldown === "number") return module.cooldown
-    return module.cooldown(this.buildContext(time, { kind: "display" }, 0, module))
+    return module.cooldown(this.buildContext(time, event, 0, module))
   }
 
   private maxStacksOf(id: string): number | undefined {
@@ -907,19 +911,21 @@ export class BuffEngine {
       )
     )
       return
+    const castEvent: EffectEvent = { kind: "cast", castTag, props }
     if (module.cooldown !== undefined) {
       if (module.buffAppliesAfterLastHitSec === undefined) {
         const lastAppliedAt = this.lastAppliedAt(module.id, triggerTime)
         if (
           lastAppliedAt !== null &&
-          triggerTime - lastAppliedAt < this.resolveCooldown(module, triggerTime)
+          triggerTime - lastAppliedAt < this.resolveCooldown(module, triggerTime, castEvent)
         )
           return
       } else {
         const last = this.latestGrantAt(module.id, gateTime)
         if (
           last &&
-          gateTime - last.time < this.resolveCooldown(module, triggerTime) - COOLDOWN_TOLERANCE
+          gateTime - last.time <
+            this.resolveCooldown(module, triggerTime, castEvent) - COOLDOWN_TOLERANCE
         )
           return
       }
@@ -951,7 +957,6 @@ export class BuffEngine {
       return
     }
 
-    const castEvent: EffectEvent = { kind: "cast", castTag, props }
     const duration = this.resolveDuration(module, applyTime, castEvent)
     const perCast = module.stacks
       ? module.stacks(this.buildContext(applyTime, castEvent, 0, module))
