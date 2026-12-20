@@ -8,6 +8,7 @@ export interface HeaderSettings {
   collapseHeader: boolean
   gameFonts: boolean
   showLanguage: boolean
+  testServer: boolean
 }
 
 export const DEFAULT_HEADER_SETTINGS: HeaderSettings = {
@@ -18,6 +19,7 @@ export const DEFAULT_HEADER_SETTINGS: HeaderSettings = {
   collapseHeader: false,
   gameFonts: true,
   showLanguage: false,
+  testServer: false,
 }
 
 const STORAGE_KEY = "wwm.ui.headerSettings"
@@ -35,6 +37,7 @@ export function getStoredHeaderSettings(): HeaderSettings {
       collapseHeader: typeof parsed.collapseHeader === "boolean" ? parsed.collapseHeader : false,
       gameFonts: typeof parsed.gameFonts === "boolean" ? parsed.gameFonts : true,
       showLanguage: typeof parsed.showLanguage === "boolean" ? parsed.showLanguage : false,
+      testServer: typeof parsed.testServer === "boolean" ? parsed.testServer : false,
     }
   } catch {
     return DEFAULT_HEADER_SETTINGS

@@ -1,6 +1,7 @@
 import { defineInnerWay } from "../../definitions/innerWays/innerWayDef"
 import { INNER_WAY_ID, INNER_WAY_LADDER } from "./ids"
 import { PARAM } from "../skills/buffs/ids"
+import { steadfastDevotionAnxiBaseDamage } from "./steadfastDevotionBuffs/anxiSoldierBaseDamage"
 import { burningHeartIPConsume } from "./steadfastDevotionBuffs/burningHeartIPConsume"
 import { burningHeartLowStageConsume } from "./steadfastDevotionBuffs/burningHeartLowStageConsume"
 import { chargeEnhancement } from "./steadfastDevotionBuffs/chargeEnhancement"
@@ -19,6 +20,7 @@ export const steadfastDevotion = defineInnerWay({
     5: { panelStats: { critDamageBoost: 0.04 } },
   },
   buffDefs: [
+    steadfastDevotionAnxiBaseDamage,
     mountainSplitter,
     mountainSplitterExhausted,
     chargeEnhancement,

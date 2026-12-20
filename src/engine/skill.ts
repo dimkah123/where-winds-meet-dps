@@ -167,6 +167,7 @@ export interface HitTrigger {
   durationFrames?: number
   requiresParam?: string
   requiresMinTier?: number
+  testServerMinTier?: number
   // `meterDelta` only (docs/TIMELINE.md § "Meters").
   meterSpendCapToCurrent?: number
   recordSpendAsStatus?: string
@@ -546,6 +547,11 @@ export function isHitTrigger(x: unknown): x is HitTrigger {
     return false
   if (t.requiresMinTier !== undefined) {
     if (typeof t.requiresMinTier !== "number" || !Number.isFinite(t.requiresMinTier)) return false
+    if (typeof t.requiresParam !== "string" || !t.requiresParam) return false
+  }
+  if (t.testServerMinTier !== undefined) {
+    if (typeof t.testServerMinTier !== "number" || !Number.isFinite(t.testServerMinTier))
+      return false
     if (typeof t.requiresParam !== "string" || !t.requiresParam) return false
   }
   if (

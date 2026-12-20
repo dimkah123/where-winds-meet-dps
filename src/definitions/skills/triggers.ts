@@ -19,6 +19,7 @@ interface TriggerSpec {
   durationFrames?: number
   requiresParam?: string
   requiresMinTier?: number
+  testServerMinTier?: number
   meterSpendCapToCurrent?: number
   recordSpendAsStatus?: string
   refundFractionOfCastCost?: number
@@ -49,6 +50,7 @@ function trigger(kind: TriggerKind, spec: TriggerSpec): HitTrigger {
     ...(spec.delayFrames !== undefined ? { delayFrames: spec.delayFrames } : {}),
     ...(spec.requiresParam !== undefined ? { requiresParam: spec.requiresParam } : {}),
     ...(spec.requiresMinTier !== undefined ? { requiresMinTier: spec.requiresMinTier } : {}),
+    ...(spec.testServerMinTier !== undefined ? { testServerMinTier: spec.testServerMinTier } : {}),
     ...(spec.meterSpendCapToCurrent !== undefined
       ? { meterSpendCapToCurrent: spec.meterSpendCapToCurrent }
       : {}),

@@ -90,6 +90,7 @@ export const snowpartingvc = defineSkill({
           condition: { buffId: BUFF.ironGuards, op: "gte", stacks: 1, source: "buffEngine" },
           requiresParam: PARAM.frostCladNight,
           requiresMinTier: 1,
+          testServerMinTier: 0,
         }),
         applyBuff({
           target: STATUS.dread,
@@ -117,6 +118,7 @@ export const snowpartingvc = defineSkill({
           stacks: 12.5,
           requiresParam: PARAM.frostCladNight,
           requiresMinTier: 3,
+          testServerMinTier: 1,
         }),
       ],
     }),

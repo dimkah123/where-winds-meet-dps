@@ -194,6 +194,7 @@ export interface Inputs {
   customSkills?: Skill[] | null
   customBuffs?: Buff[] | null
   customDebuffs?: Debuff[] | null
+  testServer?: boolean
 
   buffParams?: Record<string, unknown> | null
 

@@ -64,6 +64,7 @@ export const snowpartingvcPrepull = defineSkill({
           condition: { buffId: BUFF.ironGuards, op: "gte", stacks: 1, source: "buffEngine" },
           requiresParam: PARAM.frostCladNight,
           requiresMinTier: 1,
+          testServerMinTier: 0,
         }),
         applyBuff({
           target: BUFF.forgetfulness,
@@ -82,6 +83,7 @@ export const snowpartingvcPrepull = defineSkill({
           stacks: 12.5,
           requiresParam: PARAM.frostCladNight,
           requiresMinTier: 3,
+          testServerMinTier: 1,
         }),
       ],
     }),

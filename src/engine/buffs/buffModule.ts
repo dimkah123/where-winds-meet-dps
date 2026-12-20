@@ -22,6 +22,7 @@ export interface BuffRequirements {
   set?: string
   classId?: string
   minBreakthrough?: number
+  testServer?: boolean
 }
 
 export interface ActiveAfterBuffEnds {

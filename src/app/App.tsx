@@ -436,8 +436,16 @@ function AppInner() {
     () => ({
       ...withCustomContent(inputs, customSkills, customBuffs, customDebuffs),
       customGraduationBuild,
+      ...(headerSettings.testServer ? { testServer: true } : {}),
     }),
-    [inputs, customSkills, customBuffs, customDebuffs, customGraduationBuild],
+    [
+      inputs,
+      customSkills,
+      customBuffs,
+      customDebuffs,
+      customGraduationBuild,
+      headerSettings.testServer,
+    ],
   )
 
   const engineInputs = useMemo(() => {
@@ -874,7 +882,15 @@ function AppInner() {
           inputs={shareTargetProfile ? shareTargetProfile.inputs : inputs}
           result={
             shareTargetProfile
-              ? runEngine(applySetBonuses(withDerivedStats(shareTargetProfile.inputs)))
+              ? runEngine(
+                  applySetBonuses(
+                    withDerivedStats(
+                      headerSettings.testServer
+                        ? { ...shareTargetProfile.inputs, testServer: true }
+                        : shareTargetProfile.inputs,
+                    ),
+                  ),
+                )
               : headerResult
           }
           defaultAuthor={
@@ -937,6 +953,20 @@ function AppInner() {
                 </span>
                 <ChangelogButton />
               </div>
+            )}
+            {headerSettings.testServer && (
+              <button
+                type="button"
+                className={styles.testServerBadge}
+                onClick={() => updateHeaderSetting("testServer", false)}
+                title={t(
+                  "app.settings.testServerActiveTooltip",
+                  "Активен режим Test Server. Нажмите, чтобы переключиться обратно на Live.",
+                )}
+              >
+                <span className={styles.testServerDot} aria-hidden="true" />
+                {t("app.settings.testServerHeaderPill", "TEST SERVER")}
+              </button>
             )}
             {sharedBannerInfo && (
               <SharedBuildBanner
@@ -1300,7 +1330,13 @@ function AppInner() {
             <Route path="/debuffs" element={<Navigate to="/skills" replace />} />
             <Route
               path="/talents"
-              element={<TalentsOdditiesTab inputs={inputs} onChange={setInputs} />}
+              element={
+                <TalentsOdditiesTab
+                  inputs={inputs}
+                  configuredInputs={configuredInputs}
+                  onChange={setInputs}
+                />
+              }
             />
             <Route path="/oddities" element={<Navigate to="/talents" replace />} />
             <Route
@@ -1313,6 +1349,7 @@ function AppInner() {
                     activeDraft={activeDraft}
                     isDirty={isDirty}
                     hasSharedBanner={Boolean(sharedBannerInfo)}
+                    testServer={headerSettings.testServer}
                     customSkills={customSkills}
                     customBuffs={customBuffs}
                     customDebuffs={customDebuffs}

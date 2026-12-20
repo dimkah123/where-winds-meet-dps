@@ -36,6 +36,7 @@ export const snowpartingdual = defineSkill({
           target: BUFF.snowbreakSpringAvailable,
           requiresParam: PARAM.frostCladNight,
           requiresMinTier: 3,
+          testServerMinTier: 1,
         }),
       ],
     }),

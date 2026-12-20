@@ -19,6 +19,7 @@ interface Props {
   activeDraft: Inputs
   isDirty: boolean
   hasSharedBanner?: boolean
+  testServer?: boolean
   customSkills: Skill[]
   customBuffs: Buff[]
   customDebuffs: Debuff[]
@@ -38,6 +39,7 @@ export function ProfilePanel({
   activeDraft,
   isDirty,
   hasSharedBanner,
+  testServer = false,
   customSkills,
   customBuffs,
   customDebuffs,
@@ -56,8 +58,12 @@ export function ProfilePanel({
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const profilesForMetrics = useMemo(() => {
-    return profiles.map((p) => (p.id === activeId ? { ...p, inputs: activeDraft } : p))
-  }, [profiles, activeId, activeDraft])
+    return profiles.map((p) => {
+      const baseInputs = p.id === activeId ? activeDraft : p.inputs
+      const nextInputs = testServer ? { ...baseInputs, testServer: true } : baseInputs
+      return { ...p, inputs: nextInputs }
+    })
+  }, [profiles, activeId, activeDraft, testServer])
 
   const { metricsByProfileId, isPending } = useProfileMetrics(
     profilesForMetrics,

@@ -25,6 +25,7 @@ import styles from "./ArsenalTab.module.scss"
 
 interface Props {
   inputs: Inputs
+  configuredInputs?: Inputs
   onChange: (next: Inputs) => void
 }
 
@@ -43,7 +44,7 @@ function fmtNum(value: number): string {
   return Number(value.toFixed(2)).toLocaleString("en-US")
 }
 
-export function ArsenalTab({ inputs, onChange }: Props) {
+export function ArsenalTab({ inputs, configuredInputs, onChange }: Props) {
   const { t } = useI18n()
   const confirm = useConfirm()
 
@@ -92,7 +93,11 @@ export function ArsenalTab({ inputs, onChange }: Props) {
       </div>
 
       <div className="panel">
-        <ArsenalChoicePanel inputs={inputs} onChange={onChange} />
+        <ArsenalChoicePanel
+          inputs={inputs}
+          configuredInputs={configuredInputs}
+          onChange={onChange}
+        />
       </div>
 
       <div className={`panel ${styles.summaryPanel}`}>

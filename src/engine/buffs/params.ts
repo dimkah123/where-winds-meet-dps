@@ -9,6 +9,7 @@ import { resolveActiveSets } from "../setBonuses"
 import { getBreakthrough } from "../../definitions/baseStats/breakthroughs"
 import { appliedRefinement } from "../../data/consumables/divinecraftRefinements"
 import { specForClass } from "./data"
+import { PARAM } from "../../data/skills/buffs/ids"
 import { oddityEnduranceTotal } from "../../definitions/baseStats/oddityBoardGraph"
 import {
   FRAGRANT_ORCHID_MAX_ENDURANCE_PARAM,
@@ -60,6 +61,8 @@ export function paramsFromInputs(inputs: Inputs): BuffParams {
   if (oddityMaxEndurance) params[ODDITY_MAX_ENDURANCE_PARAM] = oddityMaxEndurance
   if (inputs.combatSettings?.fragrantOrchidBathBean)
     params[FRAGRANT_ORCHID_MAX_ENDURANCE_PARAM] = 20
+
+  if (inputs.testServer) params[PARAM.testServer] = true
 
   if (inputs.buffParams) Object.assign(params, inputs.buffParams)
 

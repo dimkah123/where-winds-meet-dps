@@ -13,9 +13,11 @@ import { ArsenalTab } from "../arsenal-tab/ArsenalTab"
 
 export function TalentsOdditiesTab({
   inputs,
+  configuredInputs,
   onChange,
 }: {
   inputs: Inputs
+  configuredInputs?: Inputs
   onChange: (next: Inputs) => void
 }) {
   const { t } = useI18n()
@@ -39,7 +41,13 @@ export function TalentsOdditiesTab({
       />
       <SubTabPanel>
         {sub === "enhancement" && <EnhancementTab inputs={inputs} onChange={onChange} />}
-        {sub === "arsenal" && <ArsenalTab inputs={inputs} onChange={onChange} />}
+        {sub === "arsenal" && (
+          <ArsenalTab
+            inputs={inputs}
+            configuredInputs={configuredInputs}
+            onChange={onChange}
+          />
+        )}
         {sub === "oddities" && <OdditiesTab inputs={inputs} onChange={onChange} />}
         {sub === "talentPoints" && <TalentPointsTab inputs={inputs} onChange={onChange} />}
         {sub === "talents" && <TalentsTab inputs={inputs} />}

@@ -41,7 +41,7 @@ import type {
 import type { ArtBonusField, Effect } from "../effects/effect"
 import { applyEffect, type EffectSink } from "../effects/apply"
 import { paramNumOf, paramOnOf, paramTierOf } from "./params"
-import { BUFF } from "../../data/skills/buffs/ids"
+import { BUFF, PARAM } from "../../data/skills/buffs/ids"
 import type { QiReader } from "../qiBar"
 import { EXTENSION_PARTICLES, WindowExtensionEnsemble, type BaseWindow } from "./windowExtension"
 import { AFTER_HIT_SEC } from "./frameOrder"
@@ -185,6 +185,7 @@ export class BuffEngine {
   }
 
   private requirementsMet(requires: BuffRequirements | undefined): boolean {
+    if (requires?.testServer && !this.paramOn(PARAM.testServer)) return false
     if (requires?.classId && requires.classId !== this.params.classId) return false
     if (requires?.minBreakthrough && this.paramNum("breakthrough") < requires.minBreakthrough)
       return false

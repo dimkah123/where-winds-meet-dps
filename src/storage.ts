@@ -473,6 +473,7 @@ export function hydrateInputs(inputs: Inputs): Inputs {
   if ("customBuffs" in next) next.customBuffs = undefined
   if ("customDebuffs" in next) next.customDebuffs = undefined
   if ("customGraduationBuild" in next) next.customGraduationBuild = undefined
+  if ("testServer" in next) next.testServer = undefined
   if (next.activeCustomRotation != null && !isRotation(next.activeCustomRotation)) {
     next.activeCustomRotation = null
   }

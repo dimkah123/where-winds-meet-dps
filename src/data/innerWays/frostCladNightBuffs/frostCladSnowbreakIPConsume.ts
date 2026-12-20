@@ -31,7 +31,11 @@ export const frostCladSnowbreakIPConsume = defineBuff({
   effects: (ctx) => {
     if (!ctx.self.reachesEvent) return []
     if (ctx.event.kind === "damage" && ctx.event.tags.has(ROLE.anxiSoldier)) {
-      return [damageMultiplier(1.4)]
+      const hasSteadfastAnxiBase =
+        ctx.build.param(PARAM.testServer) &&
+        ctx.build.param(PARAM.steadfastDevotion) &&
+        ctx.build.paramTier(PARAM.steadfastDevotion) >= 1
+      return [damageMultiplier(hasSteadfastAnxiBase ? 1.5 / 1.1 : 1.4)]
     }
     return [damageMultiplier(1.76 / 1.36)]
   },

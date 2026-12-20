@@ -10,6 +10,7 @@ import { GRANT_REQUIRES_DEFAULT, type BuffModule } from "./buffModule"
 import type { Effect } from "../effects/effect"
 import type { Skill } from "../skill"
 import type { Inputs } from "../types"
+import { PARAM } from "../../data/skills/buffs/ids"
 import { paramOnOf, paramsFromInputs, paramTierOf } from "./params"
 import type { BuffParams } from "./buffEngine"
 import { innerWayForBuffParam } from "../../definitions/innerWays/registry"
@@ -125,6 +126,7 @@ export function hiddenTimelineBuffIds(classId?: string): Set<string> {
 
 export function buffGateSatisfied(module: BuffModule, params: BuffParams): boolean {
   const requires = module.requires ?? module.grantRequires?.[GRANT_REQUIRES_DEFAULT]
+  if (requires?.testServer && !paramOnOf(params, PARAM.testServer)) return false
   if (requires?.classId && requires.classId !== params.classId) return false
   if (requires?.set && requires.set !== params.armorSet) return false
   if (
@@ -314,6 +316,7 @@ export function alwaysActiveClassBuffs(inputs: Inputs): ClassBuffRow[] {
   const rows: ClassBuffRow[] = []
   for (const module of byId.values()) {
     if (!isVisibleOnTalentsTab(module, skills)) continue
+    if (module.requires?.testServer && !paramOnOf(params, PARAM.testServer)) continue
     if (
       module.requires?.minBreakthrough &&
       (typeof params.breakthrough !== "number" ||

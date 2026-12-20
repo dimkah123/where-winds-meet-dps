@@ -7,6 +7,7 @@ import styles from "./ArsenalChoicePanel.module.scss"
 
 interface Props {
   inputs: Inputs
+  configuredInputs?: Inputs
   onChange: (next: Inputs) => void
 }
 
@@ -81,9 +82,9 @@ function buildArsenalRows(
   })
 }
 
-export function ArsenalChoicePanel({ inputs, onChange }: Props) {
+export function ArsenalChoicePanel({ inputs, configuredInputs, onChange }: Props) {
   const { t } = useI18n()
-  const { data, isPending } = useArsenalTileDps(inputs)
+  const { data, isPending } = useArsenalTileDps(configuredInputs ?? inputs)
 
   const arsenalRows = sortByDeltaDesc(
     buildArsenalRows(inputs, data?.arsenalDpsByChoice, onChange, t),

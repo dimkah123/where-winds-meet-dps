@@ -5,7 +5,11 @@ import { NO_SET_CHOICE, withSetChoice, type SetChoiceTarget } from "../../../../
 import { BOW_SET_DEFS } from "../../../../data/sets/bowSets"
 import { GEAR_SET_DEFS } from "../../../../definitions/sets/registry"
 import type { SetPanelBonus } from "../../../../definitions/sets/setDef"
-import { SET_FOUR_PIECE_TEXTS, type SetFourPieceText } from "../../../../data/sets/fourPieceTexts"
+import {
+  SET_FOUR_PIECE_TEXTS,
+  SET_FOUR_PIECE_TEXTS_TEST_SERVER,
+  type SetFourPieceText,
+} from "../../../../data/sets/fourPieceTexts"
 import { setFourPieceFullKey, setFourPieceKey, setKey } from "../../../../i18n/contentKeys"
 import { useI18n } from "../../../../i18n/i18nContext"
 import { Dialog, DialogBody, DialogFooter, DialogHeader } from "../../../components/dialog/Dialog"
@@ -40,6 +44,8 @@ const BOW_SET_IDS = ["precision", "crit", "affinity"] as const
 
 const DPS_DIGITS = 2
 const fourPieceTexts: Readonly<Record<string, SetFourPieceText | undefined>> = SET_FOUR_PIECE_TEXTS
+const fourPieceTestServerTexts: Readonly<Record<string, SetFourPieceText | undefined>> =
+  SET_FOUR_PIECE_TEXTS_TEST_SERVER
 
 function roundedDps(delta: number): number {
   return Number(delta.toFixed(DPS_DIGITS))
@@ -186,10 +192,28 @@ export function GearSetDialog({ inputs, target, onApply, onClose }: Props) {
     return styles.neutral
   }
 
+  function resolveFourPiece(
+    setId: string,
+  ): { short: string; full: string } | undefined {
+    const testText = inputs.testServer ? fourPieceTestServerTexts[setId] : undefined
+    if (testText) {
+      return {
+        short: t(`${setFourPieceKey(setId)}TestServer`, testText.short),
+        full: t(`${setFourPieceFullKey(setId)}TestServer`, testText.full),
+      }
+    }
+    const baseText = fourPieceTexts[setId]
+    if (!baseText) return undefined
+    return {
+      short: t(setFourPieceKey(setId), baseText.short),
+      full: t(setFourPieceFullKey(setId), baseText.full),
+    }
+  }
+
   function cardBody(card: SetCard) {
     const count = countText(card)
     const delta = dpsDeltaOf(card)
-    const fourPiece = isBow ? undefined : fourPieceTexts[card.id]
+    const fourPiece = isBow ? undefined : resolveFourPiece(card.id)
     return (
       <>
         <div className={styles.cardTop}>
@@ -210,7 +234,7 @@ export function GearSetDialog({ inputs, target, onApply, onClose }: Props) {
         {fourPiece && (
           <div className={styles.tier}>
             <span className={styles.tierBadge}>{t("common.fourPiece")}</span>
-            <span>{t(setFourPieceKey(card.id), fourPiece.short)}</span>
+            <span>{fourPiece.short}</span>
           </div>
         )}
         <span className={`${styles.delta} ${delta !== null ? deltaClass(delta) : ""}`}>
@@ -269,12 +293,12 @@ export function GearSetDialog({ inputs, target, onApply, onClose }: Props) {
         <div className={styles.columns}>
           <div className={styles.cards}>
             {visibleCards.map((card) => {
-              const fourPiece = isBow ? undefined : fourPieceTexts[card.id]
+              const fourPiece = isBow ? undefined : resolveFourPiece(card.id)
               return (
                 <button
                   key={card.id}
                   type="button"
-                  title={fourPiece ? t(setFourPieceFullKey(card.id), fourPiece.full) : undefined}
+                  title={fourPiece ? fourPiece.full : undefined}
                   aria-pressed={pendingSetId === card.id}
                   className={
                     styles.card +

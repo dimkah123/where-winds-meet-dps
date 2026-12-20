@@ -62,3 +62,12 @@ export const SET_FOUR_PIECE_TEXTS: Readonly<Record<GearSetId, SetFourPieceText>>
     full: "Dealing damage while under a Martial Art Special Enhancement grants Tiltrim for 5s. Each stack of Tiltrim increases all attacks by 1%, including Physical Attack and all Attribute Attacks. At 5 stacks, Inebriate-enhanced skills deal an additional 5% HP damage.\nApplicable Enhancements: Inebriate, Infernal Twinblades - Flamelash, Everspring Umbrella - Flower Burial.",
   },
 }
+
+export const SET_FOUR_PIECE_TEXTS_TEST_SERVER: Readonly<
+  Partial<Record<GearSetId, SetFourPieceText>>
+> = {
+  [SET_ID.cleftpeak]: {
+    short: "Boss hit: +1.2% DMG/stack x5 (8s); +10% Varied Combo at 5 stacks",
+    full: "Hitting a boss or player grants Shattered Ridge for 8 seconds: Increases HP damage dealt by 1.2%, stacking up to 5 times. At 5 stacks, increases damage of Light/Heavy Attack: Varied Combo, Assist Trigger Skills, and their assist effects by a further 10%. A successful Deflect immediately grants 5 stacks of Shattered Ridge.\nThe extra DMG Boost applies to the following skills: Light/Heavy Attack: Varied Combo of Snowparting Blade, Thundercry Blade, Vernal Umbrella, Museflow Waist Drum, and Willowbend Fan; Inkwell Fan: Moon Shatter Spring; Anxi Army Assist and its Trigger Skills of Snowparting Blade and Phalanxbane Blade.",
+  },
+}

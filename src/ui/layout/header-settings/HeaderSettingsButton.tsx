@@ -168,6 +168,33 @@ export function HeaderSettingsButton({
             </button>
           </div>
 
+          <div className={styles.sectionTitleRow}>
+            <span className={styles.sectionTitle}>
+              {t("app.settings.serverMode", "Режим сервера")}
+            </span>
+            <span
+              className={
+                styles.serverStatusPill +
+                (settings.testServer ? ` ${styles.serverStatusTest}` : "")
+              }
+            >
+              {settings.testServer
+                ? t("app.settings.testServerBadge", "TEST")
+                : t("app.settings.liveServerBadge", "LIVE")}
+            </span>
+          </div>
+          <div className={styles.serverSection}>
+            <ToggleRow
+              label={t("app.settings.testServer", "Тест-сервер (балансные правки)")}
+              hint={t(
+                "app.settings.testServerHint",
+                "Переключает расчёты с Live на Test Server (Frost-Clad Knight, Steadfast Devotion, Shattered Ridge).",
+              )}
+              checked={settings.testServer}
+              onChange={(v) => onUpdateSetting("testServer", v)}
+            />
+          </div>
+
           <div className={styles.sectionTitle}>
             {t("layout.languageSelect.language", "Язык интерфейса")}
           </div>

@@ -123,6 +123,7 @@ import type { ConditionalFinalCrit } from "./buffs/buffModule"
 import { PROP_TO_PROPERTY, type SkillProperties } from "./effects/context"
 import { buffDefsForClass, groupBuffDefs } from "./buffs/data"
 import { paramNumOf, paramOnOf, paramTierOf, paramsFromInputs } from "./buffs/params"
+import { PARAM } from "../data/skills/buffs/ids"
 import { QI_EDGE_MARGIN_SEC, QiEdgeDependence, qiEdgeSiteOf } from "./qiBreakEdge"
 import { EventQueue } from "./eventQueue"
 import {
@@ -416,10 +417,14 @@ export function simulateTimeline(inputs: Inputs, options?: EngineRunOptions): Re
       if (!triggerConditions(trigger).every((condition) => conditionHolds(condition, frame)))
         return false
       if (trigger.phase !== undefined && qiGate.phaseAt(frame / FPS) !== trigger.phase) return false
+      const minTier =
+        trigger.testServerMinTier !== undefined && paramOnOf(buffParams, PARAM.testServer)
+          ? trigger.testServerMinTier
+          : trigger.requiresMinTier
       return (
         trigger.requiresParam === undefined ||
         unionConditionHolds(
-          { param: trigger.requiresParam, minTier: trigger.requiresMinTier },
+          { param: trigger.requiresParam, minTier },
           frame,
           buffParams,
           () => false,
