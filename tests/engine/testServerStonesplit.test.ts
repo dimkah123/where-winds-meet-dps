@@ -23,6 +23,7 @@ import { effectiveRates } from "../../src/engine/panel"
 import { graduationInputs } from "../../src/engine/graduation"
 import { finalHitOutcomeRates } from "../../src/ui/components/stats-overview-panel/finalHitOutcomeRates"
 import pureHengTestServerBuild from "../../src/data/classes/stonesplit-strength/graduationBuilds/pureHengTestServerBuild"
+import pureHengBow1Min from "../../src/data/classes/stonesplit-strength/rotations/pureHengBow1Min"
 import type { Rotation } from "../../src/engine/rotation"
 import type { Inputs } from "../../src/engine/types"
 
@@ -309,6 +310,33 @@ describe("Test Server: Pure Heng DPS reacts to Test Server flag", () => {
       expect(rates.critRate).toBeGreaterThanOrEqual(0.75)
       const dps = runEngine(eng, { ...TOTALS_RUN, qiBar: "own" }).dps
       expect(dps).toBeGreaterThan(variant === "maxRolls" ? 91000 : 88000)
+    }
+  })
+
+  it("Pure Heng + Bow 1 Min rotation runs legally with zero invalid steps on both Live and Test Server", () => {
+    const bench = graduationInputs(
+      {
+        ...defaultInputs,
+        classId: CLASS,
+        breakthrough: 19,
+        graduationBuildId: pureHengTestServerBuild.id,
+        testServer: true,
+      },
+      "maxRolls",
+    )!
+    for (const testServer of [false, true]) {
+      const eng = applySetBonuses(
+        withDerivedStats({
+          ...bench,
+          selectedBuiltinRotationId: pureHengBow1Min.id,
+          activeCustomRotation: null,
+          testServer,
+        }),
+      )
+      const res = runEngine(eng, { qiBar: "own" })
+      expect(res.invalidStepIds ?? []).toEqual([])
+      expect(res.rotationDuration).toBe(60)
+      expect(res.dps).toBeGreaterThan(testServer ? 94000 : 90000)
     }
   })
 })
