@@ -2,6 +2,12 @@ import type { ChangelogEntry } from "./types"
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    version: "1.3.6",
+    date: "2026-12-26",
+    headline: "Drifting Lanterns, Mystic Tier 6 Lv 30 Scaling, Test Server Mode & World Level 19",
+    loadDetails: () => import("./entries/v1-3-6").then((module) => module.details),
+  },
+  {
     version: "1.3.5",
     date: "2026-11-21",
     headline: "Interactive In-Game Rotation Trainer Overlay, Companion App & Tactile Audio",

@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest"
 import mixedLantern1Min from "../../src/data/classes/stonesplit-strength/rotations/mixedLantern1Min"
 import { INNER_WAY_ID } from "../../src/data/innerWays/ids"
+import { burstingNine7Hits } from "../../src/data/skills/mystic/bursting-nine-7-hits"
 import { SKILL as MYSTIC_SKILL } from "../../src/data/skills/mystic/ids"
+import { LEVEL_ROWS } from "../../src/data/skills/mystic/levelRows"
 import { builtinRotationsForClass } from "../../src/engine/builtinLibrary"
 import {
   DRIFTING_LANTERNS_ARROW_COEFFICIENTS,
@@ -229,5 +231,28 @@ describe("Mixed + Lantern 1 Min rotation", () => {
     const lanternRow = result.perSkill.find((row) => row.breakdownName === "Drifting Lanterns")
     expect(lanternRow?.count).toBe(5)
     expect(lanternRow?.expectedDamage).toBeGreaterThan(0)
+  })
+})
+
+describe("Mystic Tier 6 Level 30 (source Level 81) coefficients", () => {
+  it("keeps 1.5x primary attribute scaling and Level 81 values on Bursting Nine and Flute", () => {
+    expect(burstingNine7Hits.hits[0]).toMatchObject({
+      physMultiplier: 2.5464582,
+      attributeMultiplier: 3.8196873,
+      physFixed: 420.165603,
+    })
+    for (const h of burstingNine7Hits.hits) {
+      expect(h.attributeMultiplier).toBeCloseTo(h.physMultiplier * 1.5, 9)
+    }
+    expect(LEVEL_ROWS.fluteStrike.rows["6"]).toMatchObject({
+      physMultiplier: 1.490138529152,
+      attributeMultiplier: 2.235207793728,
+      physFixed: 339.987685588378,
+    })
+    expect(LEVEL_ROWS.fluteFinisher.rows["6"]).toMatchObject({
+      physMultiplier: 3.973702744406,
+      attributeMultiplier: 5.960554116609,
+      physFixed: 906.633828235674,
+    })
   })
 })

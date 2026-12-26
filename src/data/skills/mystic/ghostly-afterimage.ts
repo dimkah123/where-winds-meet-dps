@@ -23,8 +23,8 @@ export const ghostlyAfterimage = defineSkill({
   hits: [
     hit(0, {
       frame: 48,
-      physMultiplier: 2.041567,
-      attributeMultiplier: 3.062351,
+      physMultiplier: 2.041567357513,
+      attributeMultiplier: 3.0623510362695,
       physFixed: 312,
       attributeFixed: 0,
     }),

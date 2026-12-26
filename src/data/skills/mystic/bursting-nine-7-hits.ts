@@ -4,29 +4,30 @@ import { CAST, MYSTIC } from "../ids"
 import { WINEBOUND_MYSTIC_RECEIVES } from "../wineboundReceives"
 import { SKILL } from "./ids"
 
-// Base arrow rain hit: 254.63082% Phys + 402.3166956 Phys Bonus.
+// Level 81 (Tier 6, Upgrade Lv 30) base arrow rain hit from Actual:
+// 254.64582% Phys (x1.5 primary attribute = 381.96873%) + 420.165603 Phys Bonus.
 // In-game mechanics: "On repeated hits, the first hit's damage is reduced to 30%,
 // and subsequent hits are reduced to 20%."
 const BASE_HIT_COEFFICIENTS = {
-  physMultiplier: 2.5463082,
-  attributeMultiplier: 2.5463082,
-  physFixed: 402.3166956,
+  physMultiplier: 2.5464582,
+  attributeMultiplier: 3.8196873,
+  physFixed: 420.165603,
   attributeFixed: 0,
 }
 
-// First repeated hit (30%): exactly 0.76389246 and 120.69500868 from game/editor
+// First repeated hit (30%)
 const REPEAT_30_COEFFICIENTS = {
-  physMultiplier: 0.76389246,
-  attributeMultiplier: 0.76389246,
-  physFixed: 120.69500868,
+  physMultiplier: 0.76393746,
+  attributeMultiplier: 1.14590619,
+  physFixed: 126.0496809,
   attributeFixed: 0,
 }
 
-// Subsequent repeated hits (20%): exactly 0.50926164 and 80.46333912 from game/editor
+// Subsequent repeated hits (20%)
 const REPEAT_20_COEFFICIENTS = {
-  physMultiplier: 0.50926164,
-  attributeMultiplier: 0.50926164,
-  physFixed: 80.46333912,
+  physMultiplier: 0.50929164,
+  attributeMultiplier: 0.76393746,
+  physFixed: 84.0331206,
   attributeFixed: 0,
 }
 

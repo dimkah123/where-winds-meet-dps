@@ -5,6 +5,7 @@
     "Fixed": "수정됨"
   },
   "headlines": {
+    "1.3.6": "천등명월, 비결 6단계 30레벨 계수, 테스트 서버 모드 및 월드 19레벨",
     "1.3.5": "인게임 PIP 로테이션 트레이너 오버레이, 컴패니언 앱 및 기계식 스위치 사운드",
     "1.3.2": "인체공학적 헤더 그룹화, 간소화된 빌드 공유 및 UI 개선",
     "1.3.1": "통합 헤더 툴바, 설정 메뉴 및 UI 레이아웃 개선",
@@ -25,6 +26,21 @@
     "1.0.0": "벽석파옥 (힘) DPS 계산기 출시"
   },
   "items": {
+    "Drifting Lanterns mystic art with delayed 5-arrow volley, accelerated projectile flight, manual Detonate backstep, Perfect Dodge counter variant, and Prepull opener.": "신규 비결 '천등명월' 추가: 5발 지연 일제 사격, 가속 투사체 비행, 수동 폭발 후퇴, 완벽 회피 반격 화살 및 프리풀 오프너 지원.",
+    "Built-in 'Mixed + Lantern 1 Min' Stonesplit Strength rotation (Mo - Rotation) integrating prepull Drifting Lanterns with Mo Charged and Heng VC/LC cycles.": "프리풀 천등명월과 맥도 차지 및 횡도 VC/LC 사이클을 결합한 'Mixed + Lantern 1 Min' 내장 로테이션(Mo - Rotation) 추가.",
+    "Built-in 'Pure Heng + Bow 1 Min' Stonesplit Strength rotation (Heng - Rotation) and Test Server Pure Heng graduation build preset.": "'Pure Heng + Bow 1 Min' 순수 횡도 로테이션(Heng - Rotation) 및 테스트 서버 순수 횡도 졸업 빌드 프리셋 추가.",
+    "Live / Test Server toggle in Settings with Stonesplit Strength balance changes (Frost-Clad Night T1/T3 rework, Steadfast Devotion T1 +10% Anxi damage, Shattered Ridge 1.2% per stack for 8s up to 10%).": "설정에 라이브 / 테스트 서버 전환 토글 및 벽석파옥 밸런스 변경 사항 적용.",
+    "Envigorated Warrior inner way with Solo Mode Level scaling, Hearthbound mitigation, and Tier 1-6 mechanics.": "솔로 모드 레벨 스케일링과 1~6중 메커니즘을 지원하는 내공 'Envigorated Warrior' 추가.",
+    "World Level 19 talent nodes and automatic breakthrough scaling.": "월드 19레벨 특성 노드 및 돌파 자동 스케일링 추가.",
+    "Standalone All-in-One Windows EXE desktop launcher (WWM-Calculator.exe) and Rotation Trainer Deflect steps after cancel skills, F5 reset hotkey, and pre-pull weapon swaps.": "독립형 Windows EXE 데스크톱 런처(WWM-Calculator.exe) 및 트레이너 캔슬 스킬 후 패링 단계, F5 초기화 단축키, 프리풀 무기 교체 지원.",
+    "Synchronized all offensive Mystic Art coefficients and flat bonuses to Tier 6 Level 30 (source Level 81) matching Actual game data (Flute of the Tides, Bursting Nine, Drifting Lanterns, Soaring, Leaping Toad, Drunken Poet, Dragon's Breath, Smolder, and Dragon Head - Tide).": "모든 공격 비결 계수 및 고정 보너스를 Actual 데이터 기준 6단계 30레벨(데이터 81레벨)로 동기화.",
+    "Upgraded standard gear enhancement level to 75 on World Level 19 breakthrough.": "월드 19레벨 돌파 시 기본 장비 강화 단계를 75로 상향.",
+    "Renamed Constitution stat label to Body to match official in-game localization, and removed redundant Overwrite button from profile cards.": "공식 현지화에 맞춰 Constitution 표기를 Body로 변경하고 프로필 카드의 중복 덮어쓰기 버튼을 제거.",
+    "Mapped Varied Combo (VC) to heavy attack key (R tap) in Rotation Trainer and centered key prompt badges.": "로테이션 트레이너에서 변초(VC)를 강공격 키(R 탭)로 매핑하고 키 프롬프트 배지를 중앙 정렬.",
+    "Corrected Bursting Nine [7 hits] primary attribute multiplier to 1.5x (aligned with all other Mystic Arts and Actual calculations) alongside Level 81 values.": "구천분열 [7타]의 주속성 배율을 다른 비결 및 Actual 계산식과 동일하게 1.5배로 수정하고 81레벨 수치로 갱신.",
+    "Allowed PhalanxQ (Soul) to refresh Iron Guards without triggering Steadfast Devotion cooldown.": "PhalanxQ (Soul)가 Steadfast Devotion 쿨타임 없이 Iron Guards를 갱신하도록 수정.",
+    "Fixed Rotation Trainer charged hold detection to wait for key release before advancing, preventing ghost double-counting and dropped inputs, and placed weapon swaps ahead of Bursting Nine and neutral mystics.": "트레이너 차지 홀드 입력이 키를 뗄 때까지 대기하도록 수정하여 중복 카운트 및 입력 누락을 방지하고, 무기 교체를 구천분열 및 공용 비결 앞으로 배치.",
+    "Resolved ERR_CONNECTION_REFUSED in standalone desktop EXE launcher via port conflict handling and HTTP server readiness checks.": "포트 충돌 처리 및 로컬 HTTP 서버 준비 확인을 통해 독립 EXE 런처의 ERR_CONNECTION_REFUSED 오류 해결.",
     "Auto-collapsing consecutive identical skills into multiplier format (x2, x3, etc.) when typing or using Quick Add.": "입력 또는 빠른 추가 시 연속된 동일 스킬을 배수 형식(x2, x3 등)으로 자동 통합.",
     "Smart Quick Add repetition: clicking the same skill button automatically increments its multiplier.": "스마트 빠른 추가 반복: 동일한 스킬 버튼을 클릭하면 배수가 자동으로 증가합니다.",
     "Updated rotation editor input handling to automatically collapse consecutive duplicates on typing, blur, and paste.": "로테이션 편집기 입력 처리 업데이트: 입력, 포커스 해제 및 붙여넣기 시 연속 중복 항목 자동 통합.",

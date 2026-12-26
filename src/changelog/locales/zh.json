@@ -5,6 +5,7 @@
     "Fixed": "修复"
   },
   "headlines": {
+    "1.3.6": "千灯一月、六阶30级奇术倍率、测试服模式与世界19级",
     "1.3.5": "游戏内画中画循环训练器浮窗、键位伴侣与蓝轴机械音效",
     "1.3.2": "顶栏人体工学分组、精简配置分享与界面优化",
     "1.3.1": "统一顶栏工具箱、设置菜单与界面布局优化",
@@ -25,6 +26,21 @@
     "1.0.0": "劈石破玉（力）DPS 计算器发布"
   },
   "items": {
+    "Drifting Lanterns mystic art with delayed 5-arrow volley, accelerated projectile flight, manual Detonate backstep, Perfect Dodge counter variant, and Prepull opener.": "新增奇术「千灯一月」，包含5发延迟齐射、加速弹道飞行、手动引爆后撤、完美闪避反击箭及起手预放版本。",
+    "Built-in 'Mixed + Lantern 1 Min' Stonesplit Strength rotation (Mo - Rotation) integrating prepull Drifting Lanterns with Mo Charged and Heng VC/LC cycles.": "新增劈石破玉内置循环「Mixed + Lantern 1 Min」（Mo - Rotation），结合起手千灯一月、陌刀蓄力与横刀变招循环。",
+    "Built-in 'Pure Heng + Bow 1 Min' Stonesplit Strength rotation (Heng - Rotation) and Test Server Pure Heng graduation build preset.": "新增「Pure Heng + Bow 1 Min」纯横刀循环（Heng - Rotation）及测试服纯横毕业配装预设。",
+    "Live / Test Server toggle in Settings with Stonesplit Strength balance changes (Frost-Clad Night T1/T3 rework, Steadfast Devotion T1 +10% Anxi damage, Shattered Ridge 1.2% per stack for 8s up to 10%).": "设置中新增正式服/测试服切换开关，实装劈石破玉测试服改动（寒衣夜 T1/T3 调整、忠魂 T1 安西军伤害 +10%、碎脊套装每层 1.2% 持续 8 秒上限 10%）。",
+    "Envigorated Warrior inner way with Solo Mode Level scaling, Hearthbound mitigation, and Tier 1-6 mechanics.": "新增心法「激昂战士」（Envigorated Warrior），支持单人模式等级成长与 1-6 重机制。",
+    "World Level 19 talent nodes and automatic breakthrough scaling.": "新增世界 19 级天赋节点与突破自动成长。",
+    "Standalone All-in-One Windows EXE desktop launcher (WWM-Calculator.exe) and Rotation Trainer Deflect steps after cancel skills, F5 reset hotkey, and pre-pull weapon swaps.": "新增独立 Windows 一体化桌面启动器（WWM-Calculator.exe），训练器新增取消技后卸势步骤、F5 重置热键与起手切武器提示。",
+    "Synchronized all offensive Mystic Art coefficients and flat bonuses to Tier 6 Level 30 (source Level 81) matching Actual game data (Flute of the Tides, Bursting Nine, Drifting Lanterns, Soaring, Leaping Toad, Drunken Poet, Dragon's Breath, Smolder, and Dragon Head - Tide).": "同步所有输出奇术倍率与固定攻击加成至六阶 30 级（数据源 81 级），与 Actual 数据保持一致（萧吟千浪、裂九天、千灯一月、骑龙回马、金蟾腾跃、醉梦游春、神龙吐火、余烬、太白醉月等）。",
+    "Upgraded standard gear enhancement level to 75 on World Level 19 breakthrough.": "世界 19 级突破下标准装备强化等级自动提升至 75。",
+    "Renamed Constitution stat label to Body to match official in-game localization, and removed redundant Overwrite button from profile cards.": "将属性标签 Constitution 更名为 Body 以符合官方本地化，并移除配置卡片中多余的覆盖按钮。",
+    "Mapped Varied Combo (VC) to heavy attack key (R tap) in Rotation Trainer and centered key prompt badges.": "训练器中将变招（VC）映射至重击键（短按 R），并居中对齐按键提示徽章。",
+    "Corrected Bursting Nine [7 hits] primary attribute multiplier to 1.5x (aligned with all other Mystic Arts and Actual calculations) alongside Level 81 values.": "修复「裂九天 [7击]」主属性倍率为 1.5 倍（与其他奇术及 Actual 算法一致）并更新至 81 级数值。",
+    "Allowed PhalanxQ (Soul) to refresh Iron Guards without triggering Steadfast Devotion cooldown.": "允许陌刀 Q（魂）在不触发忠魂冷却的情况下刷新铁卫。",
+    "Fixed Rotation Trainer charged hold detection to wait for key release before advancing, preventing ghost double-counting and dropped inputs, and placed weapon swaps ahead of Bursting Nine and neutral mystics.": "修复训练器蓄力判定需等待松键后再推进的问题，防止重复计数或漏判，并将切武器排在裂九天及通用奇术之前。",
+    "Resolved ERR_CONNECTION_REFUSED in standalone desktop EXE launcher via port conflict handling and HTTP server readiness checks.": "通过端口冲突处理与本地 HTTP 服务就绪检测，解决独立 EXE 启动器中的 ERR_CONNECTION_REFUSED 错误。",
     "Auto-collapsing consecutive identical skills into multiplier format (x2, x3, etc.) when typing or using Quick Add.": "在输入或快捷添加时，自动将连续相同的技能合并为倍数格式（x2、x3 等）。",
     "Smart Quick Add repetition: clicking the same skill button automatically increments its multiplier.": "智能快捷添加重复：点击相同技能按钮会自动增加其倍数。",
     "Updated rotation editor input handling to automatically collapse consecutive duplicates on typing, blur, and paste.": "更新循环编辑器输入逻辑：在键入、失去焦点及粘贴时自动合并连续重复项。",
