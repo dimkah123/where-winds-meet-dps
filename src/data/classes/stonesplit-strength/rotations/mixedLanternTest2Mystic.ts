@@ -2,14 +2,14 @@ import { defineRotation } from "../../../../definitions/rotations/rotationDef"
 
 export default defineRotation({
   id: "builtin-stonesplitStrength-mixed-lantern-test-2m",
-  name: "Mixed + Lantern 2x (Test)",
+  name: "Mixed + Lantern + End Bow (Live Test)",
   description:
-    "2 Mystics (Flute + Lantern), no Deflect: adds 2nd Drifting Lanterns after 7th Mo Charge, 2nd Flute Cancel before Cycle 3, and closes 60s with Mo Q -> Swap -> VC -> LC(F).",
+    "Live Dummy finite-Vitality (120/160 Vit, +1/s hit regen, 0 fake Deflect): exact Mixed + Lantern 1 Min flow plus Bursting Nine [7 hits] at 58.5s in the final 1.45s gap.",
   classId: "stonesplitStrength",
   category: "Test - Rotation",
   experimental: true,
   steps: [
-    // Prepull: Mo Spec -> Heng Slide -> Lantern -> Heng Re-slide -> Flute -> Parry Cancel
+    // Prepull (100 Vit): Mo Spec -> Heng Slide -> Lantern (50) -> Heng Re-slide -> Flute (50) -> Parry Cancel
     { skillId: "stonesplitStrength-phalanxspecial-prepull" },
     { skillId: "stonesplitStrength-snowpartingslide-prepull" },
     { skillId: "mystic-drifting-lanterns-prepull" },
@@ -30,11 +30,11 @@ export default defineRotation({
     { skillId: "stonesplitStrength-snowpartingcharged-forgetfulness" },
     { skillId: "stonesplitStrength-snowpartingvc" },
 
-    // Filler: LC -> VC
+    // Filler (0 Vit): LC -> VC
     { skillId: "stonesplitStrength-snowpartingcharged" },
     { skillId: "stonesplitStrength-snowpartingvc" },
 
-    // Cycle 2: Heng Slide -> Heng Spec -> Stab -> Mo Q -> 6x Mo Charge -> Mo Q -> 1x Mo Charge -> 2nd Lantern
+    // Cycle 2: Heng Slide -> Heng Spec -> Stab -> Mo Q -> 6x Mo Charge -> Mo Q -> 1x Mo Charge
     { skillId: "stonesplitStrength-snowpartingslide" },
     { skillId: "stonesplitStrength-snowpartingspecial" },
     { skillId: "stonesplitStrength-snowpartingq-stab" },
@@ -47,21 +47,23 @@ export default defineRotation({
     { skillId: "stonesplitStrength-phalanxcharged-s3-innerpassion" },
     { skillId: "stonesplitStrength-phalanxq-soul" },
     { skillId: "stonesplitStrength-phalanxcharged-s3-innerpassion" },
-    { skillId: "mystic-drifting-lanterns" },
 
-    // Cycle 3: Heng Slide -> Heng Spec -> Stab -> 2nd Flute Cancel -> 4x Mo Charge -> Mo Q -> Swap -> VC -> LC(F)
+    // Cycle 3: Heng Slide -> Heng Spec -> Stab -> 4x Mo Charge -> Swap -> VC + LC(F) + VC -> Mo Q -> Swap -> VC -> Bursting Nine (20 Vit @ 58.5s)
     { skillId: "stonesplitStrength-snowpartingslide" },
     { skillId: "stonesplitStrength-snowpartingspecial" },
     { skillId: "stonesplitStrength-snowpartingq-stab" },
-    { skillId: "mystic-flute-of-the-tides-cancel" },
     { skillId: "stonesplitStrength-phalanxcharged-s3-innerpassion" },
     { skillId: "stonesplitStrength-phalanxcharged-s3-innerpassion" },
     { skillId: "stonesplitStrength-phalanxcharged-s3-innerpassion" },
     { skillId: "stonesplitStrength-phalanxcharged-s3-innerpassion" },
-    { skillId: "stonesplitStrength-phalanxq-soul" },
     { skillId: "stonesplitStrength-snowpartingdual" },
     { skillId: "stonesplitStrength-snowpartingvc" },
     { skillId: "stonesplitStrength-snowpartingcharged-forgetfulness" },
+    { skillId: "stonesplitStrength-snowpartingvc" },
+    { skillId: "stonesplitStrength-phalanxq-soul" },
+    { skillId: "stonesplitStrength-snowpartingdual" },
+    { skillId: "stonesplitStrength-snowpartingvc" },
+    { skillId: "mystic-bursting-nine-7-hits" },
   ],
   pingMs: 30,
   averageFps: 240,

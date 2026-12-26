@@ -22,6 +22,7 @@ export const driftingLanternsPrepull = defineSkill({
   prePull: true,
   castFrames: 104,
   triggerable: true,
+  vitalityCost: 50,
   reachMeters: 40,
   approach: "stationary",
   hits: [
