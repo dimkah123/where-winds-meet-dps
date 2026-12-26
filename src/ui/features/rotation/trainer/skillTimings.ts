@@ -61,6 +61,18 @@ const CANONICAL_TIMING_RULES: Array<{
   { match: /\bflute\s*cancel\b/i, castTime: 0.8, cooldown: 25.0, group: "FluteOfTheTides" },
   { match: /\bflute\s*full\b|\bflute\b/i, castTime: 3.3, cooldown: 25.0, group: "FluteOfTheTides" },
   { match: /\bbursting\s*nine\b/i, castTime: 1.4, cooldown: 30.0, group: "BurstingNine" },
+  {
+    match: /\bdrifting\s*lanterns?\s*\(?(?:detonate|dodge)\)?\b|\blantern\s*detonate\b/i,
+    castTime: 1.85,
+    cooldown: 0.1,
+    group: "DriftingLanternsDetonate",
+  },
+  {
+    match: /\bdrifting\s*lanterns?\b|\blanterns\b/i,
+    castTime: 1.737,
+    cooldown: 30.0,
+    group: "DriftingLanterns",
+  },
   { match: /\btoad\b|\bleaping\s*toad\b/i, castTime: 1.15, cooldown: 8.0, group: "LeapingToad" },
   { match: /\bgolden\s*body\b/i, castTime: 0.5, cooldown: 20.0, group: "GoldenBody" },
   { match: /\bsoaring\s*spin\s*1\b|\bsoaring\s*1\b/i, castTime: 1.182, cooldown: 12.0, group: "SoaringSpin" },

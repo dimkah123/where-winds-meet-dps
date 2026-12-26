@@ -110,6 +110,17 @@ const CATEGORY_RULES: CategoryRule[] = [
     match: (name, bd) => /bursting/i.test(name) || /разрывающий/i.test(bd),
   },
   {
+    id: "driftingLanterns",
+    nameKey: "rotation.breakdown.cat.driftingLanterns",
+    fallbackName: "Drifting Lanterns",
+    match: (name, bd) =>
+      /drifting\s*lantern/i.test(name) ||
+      /drifting\s*lantern/i.test(bd) ||
+      /парящие\s*фонари/i.test(bd) ||
+      /\u5343[\u706f\u71c8]\u4e00\u6708/.test(bd) ||
+      /\ucc9c\ub4f1\uba85\uc6d4/.test(bd),
+  },
+  {
     id: "fireSolidFoundation",
     nameKey: "rotation.breakdown.cat.fireSolidFoundation",
     fallbackName: "Fire - Solid Foundation",

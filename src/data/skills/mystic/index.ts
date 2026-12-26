@@ -4,6 +4,13 @@ import { dragonFireSmolder1Hit } from "./dragon-fire-smolder-1-hit"
 import { dragonFireSmolder2Hits } from "./dragon-fire-smolder-2-hits"
 import { dragonHeadPlus } from "./dragon-head-plus"
 import { dragonHead } from "./dragon-head"
+import { driftingLanterns } from "./drifting-lanterns"
+import { driftingLanternsArrow } from "./drifting-lanterns-arrow"
+import { driftingLanternsBlast } from "./drifting-lanterns-blast"
+import { driftingLanternsDetonate } from "./drifting-lanterns-detonate"
+import { driftingLanternsDetonateDodge } from "./drifting-lanterns-detonate-dodge"
+import { driftingLanternsPrepull } from "./drifting-lanterns-prepull"
+import { driftingLanternsVolley } from "./drifting-lanterns-volley"
 import { drunkenpoetPrepull } from "./drunkenpoet-prepull"
 import { fireBreath1HitPrepull } from "./fire-breath-1-hit-prepull"
 import { fireBreath1Hit } from "./fire-breath-1-hit"
@@ -34,6 +41,13 @@ export const MYSTIC_SKILLS: readonly Skill[] = [
   dragonFireSmolder2Hits,
   dragonHeadPlus,
   dragonHead,
+  driftingLanterns,
+  driftingLanternsArrow,
+  driftingLanternsBlast,
+  driftingLanternsDetonate,
+  driftingLanternsDetonateDodge,
+  driftingLanternsPrepull,
+  driftingLanternsVolley,
   drunkenpoetPrepull,
   fireBreath1HitPrepull,
   fireBreath1Hit,

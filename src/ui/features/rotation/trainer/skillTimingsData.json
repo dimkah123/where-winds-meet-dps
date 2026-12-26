@@ -1413,6 +1413,20 @@
     "cooldown": 30.0,
     "cooldownGroup": "BurstingNine"
   },
+  "DriftingLanterns": {
+    "name": "Drifting Lanterns",
+    "shortName": "Drifting Lanterns",
+    "castTime": 1.737,
+    "cooldown": 30.0,
+    "cooldownGroup": "DriftingLanterns"
+  },
+  "DriftingLanternsDetonate": {
+    "name": "Drifting Lanterns (Detonate)",
+    "shortName": "Drifting Lanterns (Detonate)",
+    "castTime": 1.85,
+    "cooldown": 0.1,
+    "cooldownGroup": "DriftingLanternsDetonate"
+  },
   "GhostlyStepsUmbraDodgeHengBlade": {
     "name": "Ghostly Step - Umbra Dodge (Heng Blade)",
     "shortName": "",

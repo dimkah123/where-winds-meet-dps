@@ -167,12 +167,15 @@ export function resolveSkillKey(
     return { key, label: formatKeyDisplay(key, isRuLocale), isHold: false }
   }
 
-  // 6b. Toad / Bursting Nine / Жаба -> mystic2 (Default: "g")
+  // 6b. Toad / Bursting Nine / Drifting Lanterns / Жаба -> mystic2 (Default: "g")
   if (
     norm.includes("bursting") ||
     norm.includes("toad") ||
     norm.includes("жаб") ||
-    norm.includes("nine")
+    norm.includes("nine") ||
+    norm.includes("lantern") ||
+    norm.includes("drifting") ||
+    norm.includes("фонар")
   ) {
     const key = keyMap.mystic2 ?? "g"
     return { key, label: formatKeyDisplay(key, isRuLocale), isHold: false }
@@ -266,8 +269,9 @@ export function buildTrainerSteps(
       next.cleanName.toLowerCase().includes("смен") ||
       next.cleanName.toLowerCase().includes("переключ")
     const isCurMystic =
-      /bursting|nine|toad|жаб/i.test(cur.cleanName) ||
+      /bursting|nine|toad|жаб|lantern|drifting|фонар/i.test(cur.cleanName) ||
       cur.skillId?.startsWith("mystic-bursting") ||
+      cur.skillId?.startsWith("mystic-drifting-lanterns") ||
       cur.skillId?.startsWith("mystic-toad")
 
     if (isCurMystic && isNextSwap) {

@@ -156,6 +156,13 @@ export const SKILL_SHORT_NAMES: Record<string, string> = {
 
   // Mystic Arts
   "mystic-bursting-nine-7-hits": "Bursting Nine",
+  "mystic-drifting-lanterns": "Drifting Lanterns",
+  "mystic-drifting-lanterns-prepull": "Drifting Lanterns",
+  "mystic-drifting-lanterns-detonate": "Drifting Lanterns (Detonate)",
+  "mystic-drifting-lanterns-detonate-dodge": "Drifting Lanterns (Dodge)",
+  "mystic-drifting-lanterns-volley": "Drifting Lanterns",
+  "mystic-drifting-lanterns-arrow": "Drifting Lanterns",
+  "mystic-drifting-lanterns-blast": "Drifting Lanterns",
   "mystic-flute-of-the-tides-cancel": "Flute Cancel",
   "mystic-flute-of-the-tides-prepull": "Flute Cancel",
   "mystic-flute-of-the-tides-full": "Flute Full",
@@ -535,6 +542,13 @@ export const CANONICAL_SKILLS_BY_CLASS: Record<string, Record<string, string>> =
 export const COMMON_MYSTIC_AND_UNIVERSAL: Record<string, string> = {
   "bursting nine": "mystic-bursting-nine-7-hits",
   "bursting nine [7 hits]": "mystic-bursting-nine-7-hits",
+  "drifting lanterns": "mystic-drifting-lanterns",
+  lanterns: "mystic-drifting-lanterns",
+  "drifting lanterns (detonate)": "mystic-drifting-lanterns-detonate",
+  "drifting lanterns detonate": "mystic-drifting-lanterns-detonate",
+  "lantern detonate": "mystic-drifting-lanterns-detonate",
+  "drifting lanterns (dodge)": "mystic-drifting-lanterns-detonate-dodge",
+  "drifting lanterns (detonate - perfect dodge)": "mystic-drifting-lanterns-detonate-dodge",
   "flute cancel": "mystic-flute-of-the-tides-cancel",
   "flute full": "mystic-flute-of-the-tides-full",
   drink: "mystic-drunkenpoet-prepull",
@@ -851,6 +865,12 @@ export function parseReadableRotation(
       }
       if (normKey === "flute cancel" && skillsById.has("mystic-flute-of-the-tides-prepull")) {
         resolvedSkillId = "mystic-flute-of-the-tides-prepull"
+      }
+      if (
+        (normKey === "drifting lanterns" || normKey === "lanterns") &&
+        skillsById.has("mystic-drifting-lanterns-prepull")
+      ) {
+        resolvedSkillId = "mystic-drifting-lanterns-prepull"
       }
     }
 

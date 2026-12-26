@@ -164,6 +164,36 @@ export const intoxicated = defineDebuff({
   updatedAt: "2026-11-10T00:00:00.000Z",
 })
 
+// Drifting Lanterns (skill 2300200): 5 uncommitted lanterns over 14 s.
+export const skyLanterns = defineDebuff({
+  id: DEBUFF.skyLanterns,
+  classId: MYSTIC_ARTS_CLASS_ID,
+  name: "Sky Lanterns",
+  activation: "triggered",
+  durationFrames: 840,
+  effects: [],
+  dot: null,
+  maxStacks: 5,
+  stackScaling: "flat",
+  createdAt: "2026-12-26T00:00:00.000Z",
+  updatedAt: "2026-12-26T00:00:00.000Z",
+})
+
+// Drifting Lanterns recast window: active from 3.486957 s to 12.386957 s (8.9 s).
+export const lanternArchery = defineDebuff({
+  id: DEBUFF.lanternArchery,
+  classId: MYSTIC_ARTS_CLASS_ID,
+  name: "Lantern Archery",
+  activation: "triggered",
+  durationFrames: 534,
+  effects: [],
+  dot: null,
+  maxStacks: 1,
+  stackScaling: "flat",
+  createdAt: "2026-12-26T00:00:00.000Z",
+  updatedAt: "2026-12-26T00:00:00.000Z",
+})
+
 export const MYSTIC_DEBUFFS: readonly Debuff[] = [
   toadPoison,
   combustion,
@@ -171,4 +201,6 @@ export const MYSTIC_DEBUFFS: readonly Debuff[] = [
   fluteRipple,
   toadPoisonFury,
   intoxicated,
+  skyLanterns,
+  lanternArchery,
 ]
