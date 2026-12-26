@@ -4,9 +4,10 @@ import { MYSTIC_ARTS_CLASS_ID } from "../../../engine/skill"
 import { CAST, MYSTIC } from "../ids"
 import { DEBUFF, SKILL } from "./ids"
 
-// Prepull cast of Drifting Lanterns: executes before t = 0 with its real
-// interrupt cast duration (1.737 s = 104.24 f) so the 5 delayed automatic
-// arrows begin landing cleanly inside the opening Flute window.
+// Prepull cast of Drifting Lanterns: executes before t = 0 with its integer
+// interrupt cast duration (104 f ≈ 1.733 s — must stay an integer because
+// prePullBound seeds MeterEngine's integer-stepping cursor) so the 5 delayed
+// automatic arrows begin landing cleanly inside the opening Flute window.
 export const driftingLanternsPrepull = defineSkill({
   id: SKILL.driftingLanternsPrepull,
   classId: MYSTIC_ARTS_CLASS_ID,
@@ -19,7 +20,7 @@ export const driftingLanternsPrepull = defineSkill({
   attributeAttack: "",
   castTag: CAST.driftingLanternsPrepull,
   prePull: true,
-  castFrames: 104.24,
+  castFrames: 104,
   triggerable: true,
   reachMeters: 40,
   approach: "stationary",

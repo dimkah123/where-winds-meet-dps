@@ -777,7 +777,10 @@ export function simulateTimeline(inputs: Inputs, options?: EngineRunOptions): Re
     invalidStepReasons[stepId] = reasons
   }
 
-  const spanStart = Math.min(0, -prePullBound)
+  // Floored to a whole frame so StatusLedger and every MeterEngine (early and
+  // late) open on an integer frame `<= -prePullBound`, even if a prepull skill
+  // has fractional `castFrames` (while `scheduleCastStart` keeps `-prePullBound`).
+  const spanStart = Math.floor(Math.min(0, -prePullBound))
   const ledger = new StatusLedger(spanStart, Number.POSITIVE_INFINITY)
   const castRecords: CastRecord[] = []
   const paidByMeterByStepStart = new Map<number, Map<string, number>>()

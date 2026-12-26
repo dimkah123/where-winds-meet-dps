@@ -97,3 +97,21 @@ describe("the post-spend regeneration pause", () => {
     expect(paused.value()).toBeGreaterThan(95)
   })
 })
+
+describe("a fractional startFrame", () => {
+  it("floors the cursor to an integer frame so subsequent integer requests never drift", () => {
+    const ledger = new StatusLedger(-120, 6000)
+    const meter = new MeterEngine(
+      { id: "test", name: "Test", capacity: 100, start: "full", regenPerSecond: 10 },
+      maxContext,
+      FPS,
+      ledger,
+      -114.24,
+    )
+    meter.advanceTo(0)
+    meter.apply(0, -10)
+    meter.advanceTo(261)
+    meter.apply(261, -20)
+    expect(meter.warnings).toEqual([])
+  })
+})

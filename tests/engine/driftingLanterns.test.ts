@@ -209,8 +209,76 @@ describe("Drifting Lanterns mystic boost categories", () => {
 })
 
 describe("Mixed + Lantern 1 Min rotation", () => {
-  it("runs cleanly with zero illegal casts and lands all 5 prepull Drifting Lanterns arrows", () => {
+  it("runs cleanly with zero illegal casts, zero warnings, and lands all 5 prepull Drifting Lanterns arrows", () => {
     const rotation = builtinRotationsForClass(CLASS).find((r) => r.id === mixedLantern1Min.id)!
+    const configs: Array<{ label: string; overrides: Partial<Inputs> }> = [
+      {
+        label: "live default build",
+        overrides: {
+          breakthrough: 19,
+          mindMethods: [
+            { id: INNER_WAY_ID.frostCladNight, name: "Frost-Clad Night", stacks: "tier 6" },
+            { id: INNER_WAY_ID.moraleChant, name: "Morale Chant", stacks: "tier 6" },
+            { id: INNER_WAY_ID.steadfastDevotion, name: "Steadfast Devotion", stacks: "tier 6" },
+            { id: INNER_WAY_ID.throatPierce, name: "Throat-Pierce", stacks: "tier 6" },
+          ],
+        },
+      },
+      {
+        label: "test server with Envigorated Warrior",
+        overrides: {
+          breakthrough: 19,
+          testServer: true,
+          mindMethods: [
+            { id: INNER_WAY_ID.frostCladNight, name: "Frost-Clad Night", stacks: "tier 6" },
+            { id: INNER_WAY_ID.moraleChant, name: "Morale Chant", stacks: "tier 6" },
+            { id: INNER_WAY_ID.steadfastDevotion, name: "Steadfast Devotion", stacks: "tier 6" },
+            { id: INNER_WAY_ID.envigoratedWarrior, name: "Envigorated Warrior", stacks: "tier 6" },
+          ],
+        },
+      },
+    ]
+    for (const { overrides } of configs) {
+      const result = simulateTimeline(
+        {
+          ...defaultInputs,
+          classId: CLASS,
+          ...overrides,
+          activeCustomRotation: rotation,
+        },
+        { collect: "full" },
+      )
+      expect(result.invalidStepReasons ?? {}).toEqual({})
+      expect(result.invalidStepIds ?? []).toHaveLength(0)
+      expect(result.warnings).toEqual([])
+      const lanternRow = result.perSkill.find((row) => row.breakdownName === "Drifting Lanterns")
+      expect(lanternRow?.count).toBe(5)
+      expect(lanternRow?.expectedDamage).toBeGreaterThan(0)
+    }
+  })
+
+  it("keeps MeterEngine aligned even if a prepull skill has fractional castFrames", () => {
+    const fractionalPrepull = makeSkill(CLASS, {
+      id: `${CLASS}-test-fractional-prepull`,
+      name: "Fractional Prepull",
+      prePull: true,
+      castFrames: 104.24,
+      reachMeters: 40,
+      approach: "stationary",
+      hits: [],
+    })
+    const rotation = testRotation(CLASS, {
+      steps: [
+        makeStep({ skillId: fractionalPrepull.id }),
+        makeStep({ skillId: "stonesplitStrength-snowpartingspecial-6hit" }),
+        makeStep({ skillId: "stonesplitStrength-phalanxcharged-s3-innerpassion" }),
+      ],
+      pingMs: 30,
+      averageFps: 240,
+      serverProcessingMs: 32,
+      preferredDistanceMeters: 2,
+      fixedWindowSec: 60,
+    })
     const result = simulateTimeline(
       {
         ...defaultInputs,
@@ -222,15 +290,12 @@ describe("Mixed + Lantern 1 Min rotation", () => {
           { id: INNER_WAY_ID.steadfastDevotion, name: "Steadfast Devotion", stacks: "tier 6" },
           { id: INNER_WAY_ID.throatPierce, name: "Throat-Pierce", stacks: "tier 6" },
         ],
+        customSkills: [fractionalPrepull],
         activeCustomRotation: rotation,
       },
       { collect: "full" },
     )
-    expect(result.invalidStepReasons ?? {}).toEqual({})
-    expect(result.invalidStepIds ?? []).toHaveLength(0)
-    const lanternRow = result.perSkill.find((row) => row.breakdownName === "Drifting Lanterns")
-    expect(lanternRow?.count).toBe(5)
-    expect(lanternRow?.expectedDamage).toBeGreaterThan(0)
+    expect(result.warnings).toEqual([])
   })
 })
 

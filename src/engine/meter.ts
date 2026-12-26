@@ -44,7 +44,10 @@ export class MeterEngine {
     this.statusId = meterStatusId(def.id)
     this.capacity = resolveMeterCapacity(def, maxContext)
     this.amount = resolveMeterStart(def, this.capacity)
-    this.frame = startFrame
+    // MeterEngine steps its cursor by integer frames (`this.frame++`), so
+    // floor any fractional startFrame to prevent permanent sub-frame drift
+    // against rounded hit/cast frames.
+    this.frame = Math.floor(startFrame)
     this.ledger.openPermanent(this.statusId)
     this.record()
   }
