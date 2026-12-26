@@ -33,10 +33,15 @@ export function rotationOptionSectionLabel(
   return t("common.customRotation")
 }
 
-export function rotationOptions(classId: string, savedRotations: Rotation[]): RotationOption[] {
+export function rotationOptions(
+  classId: string,
+  savedRotations: Rotation[],
+  includeExperimental = false,
+): RotationOption[] {
   const classDefault = defaultRotationForClass(classId)
   const defaultCategory = classDefault?.category
   const builtins = builtinRotationsForClass(classId)
+    .filter((rotation) => includeExperimental || !rotation.experimental)
     .map<RotationOption>((rotation) => ({
       id: rotation.id,
       name: rotation.name,
@@ -47,6 +52,9 @@ export function rotationOptions(classId: string, savedRotations: Rotation[]): Ro
       rotation,
     }))
     .sort((a, b) => {
+      const aExp = a.rotation.experimental === true
+      const bExp = b.rotation.experimental === true
+      if (aExp !== bExp) return aExp ? 1 : -1
       if (a.category && b.category && a.category !== b.category) {
         if (a.category === defaultCategory) return -1
         if (b.category === defaultCategory) return 1

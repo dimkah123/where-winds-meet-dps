@@ -297,6 +297,35 @@ describe("Mixed + Lantern 1 Min rotation", () => {
     )
     expect(result.warnings).toEqual([])
   })
+
+  it("runs all 3 experimental lantern test rotations cleanly with zero warnings and higher DPS", () => {
+    const baseRotation = builtinRotationsForClass(CLASS).find((r) => r.id === mixedLantern1Min.id)!
+    const testRotations = builtinRotationsForClass(CLASS).filter((r) => r.experimental)
+    expect(testRotations.map((r) => r.id).sort()).toEqual([
+      "builtin-stonesplitStrength-mixed-lantern-test-2m",
+      "builtin-stonesplitStrength-mixed-lantern-test-bow",
+      "builtin-stonesplitStrength-mixed-lantern-test-max",
+    ])
+    const baseInputs: Inputs = {
+      ...defaultInputs,
+      classId: CLASS,
+      breakthrough: 19,
+      mindMethods: [
+        { id: INNER_WAY_ID.frostCladNight, name: "Frost-Clad Night", stacks: "tier 6" },
+        { id: INNER_WAY_ID.moraleChant, name: "Morale Chant", stacks: "tier 6" },
+        { id: INNER_WAY_ID.steadfastDevotion, name: "Steadfast Devotion", stacks: "tier 6" },
+        { id: INNER_WAY_ID.throatPierce, name: "Throat-Pierce", stacks: "tier 6" },
+      ],
+    }
+    const baseDps = simulateTimeline({ ...baseInputs, activeCustomRotation: baseRotation }).dps
+    for (const rot of testRotations) {
+      const res = simulateTimeline({ ...baseInputs, activeCustomRotation: rot }, { collect: "full" })
+      expect(res.invalidStepReasons ?? {}).toEqual({})
+      expect(res.invalidStepIds ?? []).toHaveLength(0)
+      expect(res.warnings).toEqual([])
+      expect(res.dps).toBeGreaterThan(baseDps)
+    }
+  })
 })
 
 describe("Mystic Tier 6 Level 30 (source Level 81) coefficients", () => {

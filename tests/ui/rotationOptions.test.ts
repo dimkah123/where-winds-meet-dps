@@ -50,6 +50,23 @@ describe("rotationOptions", () => {
       expect(option.rotation).not.toBeNull()
     }
   })
+
+  it("hides experimental test rotations by default and exposes them when enabled", () => {
+    const standard = rotationOptions("stonesplitStrength", [])
+    const withTests = rotationOptions("stonesplitStrength", [], true)
+
+    expect(standard.some((option) => option.rotation.experimental)).toBe(false)
+    const testOpts = withTests.filter((option) => option.rotation.experimental)
+    expect(testOpts.length).toBeGreaterThanOrEqual(3)
+    expect(testOpts.every((option) => option.category === "Test - Rotation")).toBe(true)
+    // Experimental rotations appear after standard built-in categories
+    const lastStandardIdx = withTests.reduce(
+      (last, option, idx) => (!option.rotation.experimental ? idx : last),
+      -1,
+    )
+    const firstTestIdx = withTests.findIndex((option) => option.rotation.experimental)
+    expect(firstTestIdx).toBeGreaterThan(lastStandardIdx)
+  })
 })
 
 describe("selectedRotationOptionId", () => {

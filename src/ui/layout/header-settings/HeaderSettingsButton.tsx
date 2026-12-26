@@ -193,6 +193,15 @@ export function HeaderSettingsButton({
               checked={settings.testServer}
               onChange={(v) => onUpdateSetting("testServer", v)}
             />
+            <ToggleRow
+              label={t("app.settings.showTestRotations", "Тестовые ротации")}
+              hint={t(
+                "app.settings.showTestRotationsHint",
+                "Показывает экспериментальные оптимизированные ротации в списке ротаций и симуляторе.",
+              )}
+              checked={settings.showTestRotations}
+              onChange={(v) => onUpdateSetting("showTestRotations", v)}
+            />
           </div>
 
           <div className={styles.sectionTitle}>

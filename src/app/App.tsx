@@ -1281,12 +1281,20 @@ function AppInner() {
                   engineInputs={engineInputs}
                   onChange={setInputs}
                   result={result}
+                  showTestRotations={headerSettings.showTestRotations}
                 />
               }
             />
             <Route
               path="/rotation-editor"
-              element={<RotationEditorPanel inputs={inputs} onChange={setInputs} result={result} />}
+              element={
+                <RotationEditorPanel
+                  inputs={inputs}
+                  onChange={setInputs}
+                  result={result}
+                  showTestRotations={headerSettings.showTestRotations}
+                />
+              }
             />
             <Route
               path="/simulation"
@@ -1296,6 +1304,7 @@ function AppInner() {
                   engineInputs={engineInputs}
                   expectedDps={result.dps}
                   simulation={{ ...simulation, start: startSimulation }}
+                  showTestRotations={headerSettings.showTestRotations}
                 />
               }
             />

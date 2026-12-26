@@ -22,15 +22,20 @@ export function SimulationTab({
   engineInputs,
   expectedDps,
   simulation,
+  showTestRotations = false,
 }: {
   inputs: Inputs
   engineInputs: Inputs
   expectedDps: number
   simulation: ParseSimulationState
+  showTestRotations?: boolean
 }) {
   const { t } = useI18n()
   const [saved] = useState<Rotation[]>(() => loadCustomRotations())
-  const options = useMemo(() => rotationOptions(inputs.classId, saved), [inputs.classId, saved])
+  const options = useMemo(
+    () => rotationOptions(inputs.classId, saved, showTestRotations),
+    [inputs.classId, saved, showTestRotations],
+  )
   const [optionId, setOptionId] = useState(
     () => simulationViewState.optionId ?? selectedRotationOptionId(inputs),
   )

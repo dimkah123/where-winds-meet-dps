@@ -9,6 +9,7 @@ export interface HeaderSettings {
   gameFonts: boolean
   showLanguage: boolean
   testServer: boolean
+  showTestRotations: boolean
 }
 
 export const DEFAULT_HEADER_SETTINGS: HeaderSettings = {
@@ -20,6 +21,7 @@ export const DEFAULT_HEADER_SETTINGS: HeaderSettings = {
   gameFonts: true,
   showLanguage: false,
   testServer: false,
+  showTestRotations: false,
 }
 
 const STORAGE_KEY = "wwm.ui.headerSettings"
@@ -38,6 +40,8 @@ export function getStoredHeaderSettings(): HeaderSettings {
       gameFonts: typeof parsed.gameFonts === "boolean" ? parsed.gameFonts : true,
       showLanguage: typeof parsed.showLanguage === "boolean" ? parsed.showLanguage : false,
       testServer: typeof parsed.testServer === "boolean" ? parsed.testServer : false,
+      showTestRotations:
+        typeof parsed.showTestRotations === "boolean" ? parsed.showTestRotations : false,
     }
   } catch {
     return DEFAULT_HEADER_SETTINGS

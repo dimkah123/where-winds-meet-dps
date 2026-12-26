@@ -24,6 +24,7 @@ export interface Rotation {
   name: string
   classId: string
   category?: string
+  experimental?: boolean
   steps: RotationStep[]
   permanentBuffIds: string[]
   openingStacks?: Record<string, number>

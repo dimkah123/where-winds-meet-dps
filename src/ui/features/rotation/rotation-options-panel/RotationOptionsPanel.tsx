@@ -27,15 +27,20 @@ export function RotationOptionsPanel({
   engineInputs,
   onChange,
   currentDps,
+  showTestRotations = false,
 }: {
   inputs: Inputs
   engineInputs: Inputs
   onChange: (next: Inputs) => void
   currentDps: number
+  showTestRotations?: boolean
 }) {
   const { t } = useI18n()
   const [saved] = useState<Rotation[]>(() => loadCustomRotations())
-  const options = useMemo(() => rotationOptions(inputs.classId, saved), [inputs.classId, saved])
+  const options = useMemo(
+    () => rotationOptions(inputs.classId, saved, showTestRotations),
+    [inputs.classId, saved, showTestRotations],
+  )
   const { dpsByOptionId, isPending } = useRotationDps(engineInputs, options)
   const selectedId = selectedRotationOptionId(inputs)
 

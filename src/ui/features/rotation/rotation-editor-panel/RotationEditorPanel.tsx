@@ -84,6 +84,7 @@ interface Props {
   inputs: Inputs
   onChange: (next: Inputs) => void
   result: Result
+  showTestRotations?: boolean
 }
 
 const OPENING_STACK_PIP_LIMIT = 12
@@ -358,7 +359,12 @@ function formatHits(hits: number, locale: string, t: (k: string, f?: string) => 
   return `${hits} ${t("common.hits")}`
 }
 
-export function RotationEditorPanel({ inputs, onChange, result }: Props) {
+export function RotationEditorPanel({
+  inputs,
+  onChange,
+  result,
+  showTestRotations = false,
+}: Props) {
   const { t, locale } = useI18n()
   const confirm = useConfirm()
 
@@ -409,7 +415,10 @@ export function RotationEditorPanel({ inputs, onChange, result }: Props) {
   )
 
   const builtinRotations = useMemo(() => builtinRotationsForClass(inputs.classId), [inputs.classId])
-  const options = useMemo(() => rotationOptions(inputs.classId, saved), [inputs.classId, saved])
+  const options = useMemo(
+    () => rotationOptions(inputs.classId, saved, showTestRotations),
+    [inputs.classId, saved, showTestRotations],
+  )
 
   const activeRotation = useMemo(() => activeRotationForInputs(inputs), [inputs])
   const activeRotationId = activeRotation?.id ?? null

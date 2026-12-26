@@ -14,11 +14,13 @@ export function RotationTab({
   engineInputs,
   onChange,
   result,
+  showTestRotations = false,
 }: {
   inputs: Inputs
   engineInputs: Inputs
   onChange: (next: Inputs) => void
   result: Result
+  showTestRotations?: boolean
 }) {
   const { t } = useI18n()
   return (
@@ -42,6 +44,7 @@ export function RotationTab({
               engineInputs={engineInputs}
               onChange={onChange}
               currentDps={result.dps}
+              showTestRotations={showTestRotations}
             />
           </div>
           <div className={styles.outputGrid}>

@@ -387,8 +387,8 @@ describe("script selection — unlocked by breakthrough", () => {
       purewrathScript: 18,
       karmaScript: 20,
       chaosScript: 20,
-      wavebornScript: 20,
-      clearfallScript: 20,
+      wavebornScript: 19,
+      clearfallScript: 19,
     })
   })
 

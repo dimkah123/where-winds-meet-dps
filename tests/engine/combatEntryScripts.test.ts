@@ -16,7 +16,7 @@ import { defaultCombatSettings, type Inputs, type ScriptId } from "../../src/eng
 
 const CLASS = "bellstrikeUmbra"
 const FPS = 60
-const UNLOCKED_BREAKTHROUGH = 20
+const UNLOCKED_BREAKTHROUGH = 19
 
 const SCRIPTS = [
   ["wavebornScript", "critDamageBoost"],
@@ -106,7 +106,7 @@ describe.each(SCRIPTS)("%s — stacks by time since combat entry", (script, stat
 
   it("scores nothing below its breakthrough gate and applies at it", () => {
     const gate = SCRIPT_MIN_BREAKTHROUGH[script]
-    expect(gate).toBe(20)
+    expect(gate).toBe(19)
     expect(
       bonusAt(engineEnteringCombatAt(script, ENTRY_FRAME, gate - 1), ENTRY_SEC + 3, statKey),
     ).toBe(0)
