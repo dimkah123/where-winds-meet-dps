@@ -13,6 +13,8 @@ export const DEFAULT_KEY_MAP: TrainerKeyMap = {
   deflect: "e",
   mystic1: "f",
   mystic2: "g",
+  mystic3: "3",
+  mystic4: "4",
   dodge: "shift",
 }
 
@@ -31,6 +33,8 @@ export function loadTrainerSettings(): TrainerSettings {
     const userMap = (parsed.keyMap ?? {}) as Partial<TrainerKeyMap>
     const mystic1 = userMap.mystic1 ?? userMap.mystic ?? DEFAULT_KEY_MAP.mystic1
     const mystic2 = userMap.mystic2 ?? DEFAULT_KEY_MAP.mystic2
+    const mystic3 = userMap.mystic3 ?? DEFAULT_KEY_MAP.mystic3
+    const mystic4 = userMap.mystic4 ?? DEFAULT_KEY_MAP.mystic4
     const dual = userMap.dual === "mclick" || !userMap.dual ? DEFAULT_KEY_MAP.dual : userMap.dual
     const light = userMap.light ?? DEFAULT_KEY_MAP.light
     const deflect = userMap.deflect ?? DEFAULT_KEY_MAP.deflect
@@ -46,6 +50,8 @@ export function loadTrainerSettings(): TrainerSettings {
         deflect,
         mystic1,
         mystic2,
+        mystic3,
+        mystic4,
       },
     }
   } catch {

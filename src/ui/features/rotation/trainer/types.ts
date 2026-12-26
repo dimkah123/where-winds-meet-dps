@@ -10,7 +10,9 @@ export interface TrainerKeyMap {
   deflect: string // Deflect / Parry (Default: "e")
   varied?: string // Legacy fallback for light
   mystic1: string // Mystic 1 / Flute (Default: "f")
-  mystic2: string // Mystic 2 / Toad / Bursting Nine (Default: "g")
+  mystic2: string // Mystic 2 / Bursting Nine (Default: "g")
+  mystic3: string // Mystic 3 / Drifting Lanterns (Default: "3")
+  mystic4: string // Mystic 4 / Toad / Other Mystics (Default: "4")
   mystic?: string // Legacy fallback for mystic1
   dodge: string // Dodge / Sprint (Default: "shift")
 }

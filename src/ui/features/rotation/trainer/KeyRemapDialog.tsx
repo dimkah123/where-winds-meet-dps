@@ -95,9 +95,23 @@ const ACTIONS: ActionDef[] = [
   {
     key: "mystic2",
     labelKey: "trainer.keys.mystic2",
-    defaultLabel: "Mystic 2 — Toad / Bursting (G)",
+    defaultLabel: "Mystic 2 — Bursting Nine (G)",
     descKey: "trainer.keys.desc.mystic2",
-    defaultDesc: "Bursting Nine, Toad (Ninefold Burst / Toad / Mouse side)",
+    defaultDesc: "Bursting Nine, Dragon's Breath / Smolder",
+  },
+  {
+    key: "mystic3",
+    labelKey: "trainer.keys.mystic3",
+    defaultLabel: "Mystic 3 — Drifting Lanterns (3)",
+    descKey: "trainer.keys.desc.mystic3",
+    defaultDesc: "Drifting Lanterns, Drunken Poet / Drink",
+  },
+  {
+    key: "mystic4",
+    labelKey: "trainer.keys.mystic4",
+    defaultLabel: "Mystic 4 — Toad / Other (4)",
+    descKey: "trainer.keys.desc.mystic4",
+    defaultDesc: "Leaping Toad, Soaring, Dragon Head, Golden Body",
   },
   {
     key: "dodge",
@@ -270,6 +284,14 @@ export function KeyRemapDialog({ keyMap, onChange, onClose, isConnected = false,
     setDraft({ ...DEFAULT_KEY_MAP })
   }
 
+  const keyCounts = new Map<string, number>()
+  for (const action of ACTIONS) {
+    const normVal = normalizeKeyInput(draft[action.key] ?? DEFAULT_KEY_MAP[action.key] ?? "")
+    if (normVal) {
+      keyCounts.set(normVal, (keyCounts.get(normVal) ?? 0) + 1)
+    }
+  }
+
   const dialogContent = (
     <div className={styles.dialogInner}>
       <DialogHeader>
@@ -324,6 +346,9 @@ export function KeyRemapDialog({ keyMap, onChange, onClose, isConnected = false,
               {ACTIONS.map((action) => {
                 const isRecording = recordingAction === action.key
                 const currentValue = draft[action.key] ?? DEFAULT_KEY_MAP[action.key] ?? ""
+                const normCurrent = normalizeKeyInput(currentValue)
+                const isDuplicate =
+                  !isRecording && Boolean(normCurrent) && (keyCounts.get(normCurrent) ?? 0) > 1
                 return (
                   <div key={action.key} className={styles.actionRow}>
                     <div className={styles.actionMeta}>
@@ -336,7 +361,14 @@ export function KeyRemapDialog({ keyMap, onChange, onClose, isConnected = false,
                     <button
                       type="button"
                       tabIndex={0}
-                      className={`${styles.keyButton} ${isRecording ? styles.recording : ""}`}
+                      className={`${styles.keyButton} ${isRecording ? styles.recording : ""} ${
+                        isDuplicate ? styles.duplicate : ""
+                      }`}
+                      title={
+                        isDuplicate
+                          ? t("trainer.settings.duplicateKey", "Key is already bound to another action")
+                          : undefined
+                      }
                       onClick={(e) => {
                         e.stopPropagation()
                         if (Date.now() - justRecordedRef.current < 250) return

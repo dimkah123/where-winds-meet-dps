@@ -8,7 +8,9 @@ import {
 import {
   DEFAULT_KEY_MAP,
   loadTrainerSettings,
+  saveTrainerSettings,
 } from "../../src/ui/features/rotation/trainer/trainerStorage"
+import { kvStore } from "../../src/kvStore"
 
 describe("Rotation Trainer Key Resolution", () => {
   it("normalizes Russian keyboard layout keys to English physical keys", () => {
@@ -87,7 +89,7 @@ describe("Rotation Trainer Key Resolution", () => {
     })
 
     // In English locale, should NEVER contain Cyrillic characters
-    const enSkills = ["Mo Special", "Heng Special 6 Hit", "Heng Q", "Mo Charged", "Heng Dual", "Mo Swap", "Heng VC", "Deflect", "Flute Cancel", "Bursting Nine"]
+    const enSkills = ["Mo Special", "Heng Special 6 Hit", "Heng Q", "Mo Charged", "Heng Dual", "Mo Swap", "Heng VC", "Deflect", "Flute Cancel", "Bursting Nine", "Drifting Lanterns", "Toad"]
     for (const sk of enSkills) {
       const res = resolveSkillKey(sk, DEFAULT_KEY_MAP, false)
       expect(/[а-яА-ЯёЁ]/.test(res.label)).toBe(false)
@@ -165,18 +167,58 @@ describe("Rotation Trainer Key Resolution", () => {
       isHold: false,
     })
 
-    expect(resolveSkillKey("Toad", DEFAULT_KEY_MAP)).toEqual({
-      key: "g",
-      label: "G",
+    expect(resolveSkillKey("Drifting Lanterns", DEFAULT_KEY_MAP)).toEqual({
+      key: "3",
+      label: "3",
       isHold: false,
     })
 
-    // Custom mystic2 mapped to side mouse button (Mouse 4)
+    expect(resolveSkillKey("Drifting Lanterns (Detonate)", DEFAULT_KEY_MAP)).toEqual({
+      key: "3",
+      label: "3",
+      isHold: false,
+    })
+
+    expect(resolveSkillKey("Drifting Lanterns (Dodge)", DEFAULT_KEY_MAP)).toEqual({
+      key: "3",
+      label: "3",
+      isHold: false,
+    })
+
+    expect(resolveSkillKey("Toad", DEFAULT_KEY_MAP)).toEqual({
+      key: "4",
+      label: "4",
+      isHold: false,
+    })
+
+    expect(resolveSkillKey("Leaping Toad", DEFAULT_KEY_MAP)).toEqual({
+      key: "4",
+      label: "4",
+      isHold: false,
+    })
+
+    // Custom mystic2 / mystic3 / mystic4 remaps stay independent
     expect(
       resolveSkillKey("Bursting Nine", { ...DEFAULT_KEY_MAP, mystic2: "mouse4" }, true),
     ).toEqual({
       key: "mouse4",
       label: "Боковая 1",
+      isHold: false,
+    })
+
+    expect(
+      resolveSkillKey("Drifting Lanterns", { ...DEFAULT_KEY_MAP, mystic3: "mouse5" }, true),
+    ).toEqual({
+      key: "mouse5",
+      label: "Боковая 2",
+      isHold: false,
+    })
+
+    expect(
+      resolveSkillKey("Toad", { ...DEFAULT_KEY_MAP, mystic4: "v" }, true),
+    ).toEqual({
+      key: "v",
+      label: "V (М)",
       isHold: false,
     })
   })
@@ -327,7 +369,8 @@ describe("Rotation Trainer Key Resolution", () => {
     expect(stepsRu[1].expectedKeyLabel).toBe("E (У)")
   })
 
-  it("loads default settings correctly", () => {
+  it("loads default settings correctly and migrates legacy keyMap without mystic3/mystic4", () => {
+    kvStore.remove("wwm.trainer.settings.v1")
     const settings = loadTrainerSettings()
     expect(settings.mode).toBe("strict")
     expect(settings.speed).toBe(1.0)
@@ -337,5 +380,33 @@ describe("Rotation Trainer Key Resolution", () => {
     expect(settings.keyMap.dual).toBe("wheeldown")
     expect(settings.keyMap.mystic1).toBe("f")
     expect(settings.keyMap.mystic2).toBe("g")
+    expect(settings.keyMap.mystic3).toBe("3")
+    expect(settings.keyMap.mystic4).toBe("4")
+
+    // Legacy saved settings lacking mystic3/mystic4 preserve custom mystic1/mystic2 and fill mystic3/mystic4 defaults
+    kvStore.set(
+      "wwm.trainer.settings.v1",
+      JSON.stringify({
+        mode: "timing",
+        speed: 0.75,
+        sound: false,
+        keyMap: { mystic1: "z", mystic2: "mouse4" },
+      }),
+    )
+    const migrated = loadTrainerSettings()
+    expect(migrated.keyMap.mystic1).toBe("z")
+    expect(migrated.keyMap.mystic2).toBe("mouse4")
+    expect(migrated.keyMap.mystic3).toBe("3")
+    expect(migrated.keyMap.mystic4).toBe("4")
+
+    // Saving custom mystic3/mystic4 persists cleanly
+    saveTrainerSettings({
+      ...migrated,
+      keyMap: { ...migrated.keyMap, mystic3: "c", mystic4: "v" },
+    })
+    const reloaded = loadTrainerSettings()
+    expect(reloaded.keyMap.mystic3).toBe("c")
+    expect(reloaded.keyMap.mystic4).toBe("v")
+    kvStore.remove("wwm.trainer.settings.v1")
   })
 })

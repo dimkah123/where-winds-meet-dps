@@ -85,6 +85,7 @@ export function formatKeyDisplay(key: string, isRuLocale = false): string {
     s: "Ы",
     d: "В",
     f: "А",
+    g: "П",
     z: "Я",
     x: "Ч",
     c: "С",
@@ -160,39 +161,54 @@ export function resolveSkillKey(
     return { key, label: formatKeyDisplay(key, isRuLocale), isHold: false }
   }
 
-  // 6. Mystic skills
-  // 6a. Flute / Флейта -> mystic1 (Default: "f")
-  if (norm.includes("flute") || norm.includes("флейт")) {
+  // 6. Mystic skills (4 independent slots)
+  // 6a. Flute of the Tides -> mystic1 (Default: "f")
+  if (norm.includes("flute") || norm.includes("флейт") || norm.includes("дудк")) {
     const key = keyMap.mystic1 ?? keyMap.mystic ?? "f"
     return { key, label: formatKeyDisplay(key, isRuLocale), isHold: false }
   }
 
-  // 6b. Toad / Bursting Nine / Drifting Lanterns / Жаба -> mystic2 (Default: "g")
+  // 6b. Bursting Nine (+ Dragon's Breath / Smolder) -> mystic2 (Default: "g")
   if (
     norm.includes("bursting") ||
-    norm.includes("toad") ||
-    norm.includes("жаб") ||
     norm.includes("nine") ||
-    norm.includes("lantern") ||
-    norm.includes("drifting") ||
-    norm.includes("фонар")
+    norm.includes("взрыв") ||
+    norm.includes("девят") ||
+    norm.includes("breath") ||
+    norm.includes("smolder")
   ) {
     const key = keyMap.mystic2 ?? "g"
     return { key, label: formatKeyDisplay(key, isRuLocale), isHold: false }
   }
 
-  // 6c. Other mystics
+  // 6c. Drifting Lanterns (+ Drunken Poet / Drink) -> mystic3 (Default: "3")
   if (
-    norm.includes("mystic") ||
-    norm.includes("cancel") ||
+    norm.includes("lantern") ||
+    norm.includes("drifting") ||
+    norm.includes("фонар") ||
     norm.includes("drink") ||
-    norm.includes("poet") ||
-    norm.includes("dragon") ||
-    norm.includes("soaring") ||
-    norm.includes("breath") ||
-    norm.includes("smolder")
+    norm.includes("poet")
   ) {
-    const key = keyMap.mystic1 ?? keyMap.mystic ?? "f"
+    const key = keyMap.mystic3 ?? "3"
+    return { key, label: formatKeyDisplay(key, isRuLocale), isHold: false }
+  }
+
+  // 6d. Leaping Toad & other mystics -> mystic4 (Default: "4")
+  if (
+    norm.includes("toad") ||
+    norm.includes("жаб") ||
+    norm.includes("лягуш") ||
+    norm.includes("soaring") ||
+    norm.includes("dragon") ||
+    norm.includes("golden") ||
+    norm.includes("ghostly") ||
+    norm.includes("wolf") ||
+    norm.includes("frenzy") ||
+    norm.includes("free morph") ||
+    norm.includes("mystic") ||
+    norm.includes("cancel")
+  ) {
+    const key = keyMap.mystic4 ?? "4"
     return { key, label: formatKeyDisplay(key, isRuLocale), isHold: false }
   }
 
@@ -340,7 +356,7 @@ export function buildTrainerSteps(
 
     // If this skill has a cancel (e.g. Flute Cancel, Toad Cancel) and the next token is not already Deflect,
     // inject an explicit Deflect step into the button timeline so player is prompted to press Deflect (E).
-    const nextToken = tokens[index + 1]
+    const nextToken = normalizedTokens[index + 1]
     if (isCancelSkillToken(token) && !isDeflectToken(nextToken)) {
       const deflectKey = keyMap.deflect ?? "e"
       const hasCyrillic = /[а-яА-ЯёЁ]/.test(token.cleanName)
