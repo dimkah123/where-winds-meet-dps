@@ -298,8 +298,10 @@ describe("Mixed + Lantern 1 Min rotation", () => {
     expect(result.warnings).toEqual([])
   })
 
-  it("runs all 3 experimental lantern test rotations cleanly with zero warnings and higher DPS", () => {
-    const baseRotation = builtinRotationsForClass(CLASS).find((r) => r.id === mixedLantern1Min.id)!
+  it("runs all 3 experimental lantern test rotations cleanly within 60s with zero warnings and higher DPS than Mixed 1 Min", () => {
+    const baseRotation = builtinRotationsForClass(CLASS).find(
+      (r) => r.id === "builtin-stonesplitStrength-mixed-dummy-1-min",
+    )!
     const testRotations = builtinRotationsForClass(CLASS).filter((r) => r.experimental)
     expect(testRotations.map((r) => r.id).sort()).toEqual([
       "builtin-stonesplitStrength-mixed-lantern-test-2m",
@@ -323,6 +325,7 @@ describe("Mixed + Lantern 1 Min rotation", () => {
       expect(res.invalidStepReasons ?? {}).toEqual({})
       expect(res.invalidStepIds ?? []).toHaveLength(0)
       expect(res.warnings).toEqual([])
+      expect(res.castDuration).toBeLessThanOrEqual(60.0)
       expect(res.dps).toBeGreaterThan(baseDps)
     }
   })

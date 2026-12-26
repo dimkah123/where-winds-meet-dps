@@ -2,9 +2,9 @@ import { defineRotation } from "../../../../definitions/rotations/rotationDef"
 
 export default defineRotation({
   id: "builtin-stonesplitStrength-mixed-lantern-test-2m",
-  name: "Mixed + Lantern + End Bow (Live Test)",
+  name: "Mixed + Lantern Fast (Live Test)",
   description:
-    "Live Dummy finite-Vitality (120/160 Vit, +1/s hit regen, 0 fake Deflect): exact Mixed + Lantern 1 Min flow plus Bursting Nine [7 hits] at 58.5s in the final 1.45s gap.",
+    "Fastest Live Dummy Lantern rotation (100/160 Vit, 0 combat mystics, 15 Mo Charges, sim 58.93s / Actual 40ms hit 60.41s — fits even with 1-Hit start or 60ms ping): replaces slow end filler with Mo Q before final Dual -> VC -> LC(F) -> VC.",
   classId: "stonesplitStrength",
   category: "Test - Rotation",
   experimental: true,
@@ -17,7 +17,7 @@ export default defineRotation({
     { skillId: "mystic-flute-of-the-tides-prepull" },
     { skillId: "stonesplitStrength-deflect-cancel-prepull" },
 
-    // Cycle 1: Heng Spec -> Stab -> Mo Q -> 4x Mo Charge -> Swap -> VC + LC(F) + VC
+    // Cycle 1: Heng Spec -> Stab -> Mo Q -> 4x Mo Charge -> Dual -> VC + LC(F) + VC -> LC -> VC
     { skillId: "stonesplitStrength-snowpartingspecial-6hit" },
     { skillId: "stonesplitStrength-snowpartingq-stab" },
     { skillId: "stonesplitStrength-phalanxq-soul" },
@@ -29,8 +29,6 @@ export default defineRotation({
     { skillId: "stonesplitStrength-snowpartingvc" },
     { skillId: "stonesplitStrength-snowpartingcharged-forgetfulness" },
     { skillId: "stonesplitStrength-snowpartingvc" },
-
-    // Filler (0 Vit): LC -> VC
     { skillId: "stonesplitStrength-snowpartingcharged" },
     { skillId: "stonesplitStrength-snowpartingvc" },
 
@@ -48,7 +46,7 @@ export default defineRotation({
     { skillId: "stonesplitStrength-phalanxq-soul" },
     { skillId: "stonesplitStrength-phalanxcharged-s3-innerpassion" },
 
-    // Cycle 3: Heng Slide -> Heng Spec -> Stab -> 4x Mo Charge -> Swap -> VC + LC(F) + VC -> Mo Q -> Swap -> VC -> Bursting Nine (20 Vit @ 58.5s)
+    // Cycle 3: Heng Slide -> Heng Spec -> Stab -> 4x Mo Charge -> Mo Q -> Dual -> VC + LC(F) + VC (finishes 58.93s sim / 60.41s Actual 40ms)
     { skillId: "stonesplitStrength-snowpartingslide" },
     { skillId: "stonesplitStrength-snowpartingspecial" },
     { skillId: "stonesplitStrength-snowpartingq-stab" },
@@ -56,14 +54,11 @@ export default defineRotation({
     { skillId: "stonesplitStrength-phalanxcharged-s3-innerpassion" },
     { skillId: "stonesplitStrength-phalanxcharged-s3-innerpassion" },
     { skillId: "stonesplitStrength-phalanxcharged-s3-innerpassion" },
+    { skillId: "stonesplitStrength-phalanxq-soul" },
     { skillId: "stonesplitStrength-snowpartingdual" },
     { skillId: "stonesplitStrength-snowpartingvc" },
     { skillId: "stonesplitStrength-snowpartingcharged-forgetfulness" },
     { skillId: "stonesplitStrength-snowpartingvc" },
-    { skillId: "stonesplitStrength-phalanxq-soul" },
-    { skillId: "stonesplitStrength-snowpartingdual" },
-    { skillId: "stonesplitStrength-snowpartingvc" },
-    { skillId: "mystic-bursting-nine-7-hits" },
   ],
   pingMs: 30,
   averageFps: 240,
